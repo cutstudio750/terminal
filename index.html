@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Carnet de révision — Terminale Maths / Physique-Chimie</title>
+<meta name="description" content="Carnet de révision interactif pour préparer la Terminale spécialités Maths et Physique-Chimie : fiches de la semaine, fiches de chapitres, quiz, formulaire, vocabulaire.">
+<meta name="theme-color" content="#2E5EAA">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Carnet Terminale">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F8FB;
+    --card:#FFFFFF;
+    --grid: rgba(46,94,170,0.07);
+    --ink:#1D2B4F;
+    --ink-soft:#4A5876;
+    --ink-faint:#8792AB;
+    --maths:#2E5EAA;
+    --maths-light:#E6EEFA;
+    --physique:#C1652B;
+    --physique-light:#FBEDE2;
+    --chimie:#6B4FA0;
+    --chimie-light:#EFE9F7;
+    --methode:#3C6E58;
+    --methode-light:#E3F0EA;
+    --ok:#2F8F5B;
+    --ok-light:#E4F5EC;
+    --bad:#C0392B;
+    --bad-light:#FBEAE7;
+    --gold:#C9922B;
+    --gold-light:#FBF1DF;
+    --margin-red:#D9736A;
+    --line:rgba(29,43,79,0.1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 26px 26px;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    padding: 0 0 78px;
+  }
+  button{font-family:'Inter',sans-serif; cursor:pointer;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--maths); outline-offset:2px;}
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:13px 18px; backdrop-filter:blur(10px);
+    background:rgba(246,248,251,0.88); border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:9px; cursor:pointer;}
+  .brand .pin{width:9px;height:9px;border-radius:50%; background:var(--margin-red);}
+  .brand b{font-family:'Kalam',cursive; font-size:18px; font-weight:700; color:var(--ink);}
+  .brand small{display:block; font-family:'JetBrains Mono',monospace; font-weight:500; font-size:9px; color:var(--ink-faint); letter-spacing:0.1em; margin-top:1px;}
+  .icon-btn{
+    width:36px; height:36px; border-radius:50%; border:1px solid var(--line);
+    background:#fff; color:var(--ink-soft); display:flex; align-items:center; justify-content:center; font-size:15px;
+  }
+
+  .wrap{max-width:780px; margin:0 auto; padding:20px 16px 30px;}
+  .view{display:none;}
+  .view.active{display:block; animation:fade .3s ease both;}
+  @keyframes fade{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+
+  /* ---------- bottom nav ---------- */
+  .bottomnav{
+    position:fixed; bottom:0; left:0; right:0; z-index:60;
+    display:flex; justify-content:space-around;
+    background:rgba(255,255,255,0.94); backdrop-filter:blur(12px);
+    border-top:1px solid var(--line); padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  }
+  .navbtn{
+    display:flex; flex-direction:column; align-items:center; gap:3px;
+    background:none; border:none; color:var(--ink-faint); font-size:10.5px; font-weight:600;
+    padding:4px 10px; border-radius:10px; flex:1; max-width:120px;
+  }
+  .navbtn .ic{font-size:18px;}
+  .navbtn.active{color:var(--maths);}
+
+  /* ---------- hero / dashboard ---------- */
+  .hero{
+    background:var(--card); border-radius:14px; border:1px solid var(--line);
+    box-shadow:0 1px 0 rgba(29,43,79,0.05), 0 8px 26px rgba(29,43,79,0.06);
+    padding:24px 22px 20px; position:relative; overflow:hidden; margin-bottom:18px;
+  }
+  .hero::before{content:""; position:absolute; left:22px; top:0; bottom:0; width:2px; background:var(--margin-red); opacity:.5;}
+  .hero-inner{padding-left:14px;}
+  .kicker{font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 5px;}
+  .hero h1{font-family:'Kalam',cursive; font-weight:700; font-size:27px; margin:0; line-height:1.25;}
+  .hero .sub{font-size:13px; color:var(--ink-soft); margin-top:6px; line-height:1.5;}
+
+  .dashrow{display:flex; gap:12px; margin-top:20px; flex-wrap:wrap;}
+  .statcard{flex:1; min-width:120px; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:13px 14px;}
+  .statcard .sv{font-family:'JetBrains Mono',monospace; font-size:21px; font-weight:600; color:var(--ink);}
+  .statcard .sl{font-size:10.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; margin-top:2px;}
+  .statcard.ring{display:flex; align-items:center; gap:12px;}
+
+  .weekstrip{display:flex; gap:8px; margin-top:18px; overflow-x:auto; padding-bottom:4px;}
+  .daychip{
+    flex:1; min-width:78px; text-align:center; padding:11px 6px; border-radius:12px; border:1px solid var(--line);
+    background:#fff; position:relative;
+  }
+  .daychip.active-today{border-color:var(--maths);}
+  .daychip .dc-day{font-family:'Kalam',cursive; font-weight:700; font-size:14px;}
+  .daychip .dc-status{font-size:15px; margin-top:3px;}
+  .daychip .dc-score{font-family:'JetBrains Mono',monospace; font-size:9.5px; color:var(--ink-faint); margin-top:2px;}
+
+  .todaybox{
+    margin-top:18px; background:var(--maths-light); border:1px solid rgba(46,94,170,0.25);
+    border-radius:12px; padding:15px 16px;
+  }
+  .todaybox .tb-label{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--maths); text-transform:uppercase; letter-spacing:.08em; margin-bottom:5px;}
+  .todaybox .tb-title{font-family:'Kalam',cursive; font-weight:700; font-size:17px; color:var(--ink);}
+  .todaybox .tb-sub{font-size:12.5px; color:var(--ink-soft); margin-top:3px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    padding:11px 18px; border-radius:22px; font-weight:700; font-size:13.5px; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--ink); color:#fff;}
+  .btn-ghost{background:#fff; border:1px solid var(--line); color:var(--ink);}
+  .btn-block{width:100%; margin-top:12px;}
+
+  .quicklinks{display:flex; gap:10px; margin-top:18px;}
+  .quicklink{
+    flex:1; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; text-align:left;
+    display:flex; align-items:center; gap:10px;
+  }
+  .quicklink .qi{width:38px;height:38px;border-radius:10px; background:var(--paper); display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;}
+  .quicklink .qt{font-weight:700; font-size:12.5px;}
+  .quicklink .qs{font-size:10.5px; color:var(--ink-faint); margin-top:1px;}
+
+  .sectionhead{display:flex; align-items:baseline; justify-content:space-between; margin:24px 0 10px;}
+  .sectionhead h2{font-family:'Kalam',cursive; font-size:18px; font-weight:700; margin:0;}
+
+  /* ---------- day sheet (carnet) ---------- */
+  .sheet{
+    background:var(--card); border-radius:12px;
+    box-shadow:0 1px 0 rgba(29,43,79,0.05), 0 8px 26px rgba(29,43,79,0.06);
+    position:relative; padding: 26px 24px 26px 48px; border:1px solid var(--line);
+  }
+  .sheet::before{content:""; position:absolute; left:32px; top:0; bottom:0; width:2px; background:var(--margin-red); opacity:0.55;}
+  .day-title{font-family:'Kalam',cursive; font-weight:700; font-size:24px; margin:0;}
+  .day-theme{font-size:13px; color:var(--ink-soft); font-style:italic; margin:8px 0 16px;}
+
+  nav.tabs{display:flex; gap:8px; margin: 0 0 20px; flex-wrap:wrap; border-top:1px dashed var(--line); padding-top:14px;}
+  .tab{font-weight:600; font-size:12.5px; padding:8px 15px; border-radius:18px 18px 4px 4px; border:1px solid transparent; background:#EEF1F6; color:var(--ink-soft);}
+  .tab.active{background:var(--maths); color:#fff;}
+  .tab .count{font-family:'JetBrains Mono',monospace; font-size:10.5px; opacity:0.8; margin-left:5px;}
+
+  section.panel{display:none;}
+  section.panel.active{display:block; animation:fade .25s ease;}
+
+  .topic{border:1px solid var(--line); border-radius:10px; margin-bottom:11px; overflow:hidden;}
+  .topic-head{display:flex; align-items:center; justify-content:space-between; padding:12px 15px; cursor:pointer; background:#FAFBFD;}
+  .topic-head.maths{border-left:4px solid var(--maths);}
+  .topic-head.physique{border-left:4px solid var(--physique);}
+  .topic-head.chimie{border-left:4px solid var(--chimie);}
+  .topic-head.methode{border-left:4px solid var(--methode);}
+  .topic-title{font-weight:600; font-size:14.5px;}
+  .chev{font-family:'JetBrains Mono',monospace; color:var(--ink-soft); transition:transform .2s ease; font-size:13px;}
+  .topic.open .chev{transform:rotate(180deg);}
+  .topic-body{display:none; padding:3px 17px 15px; font-size:13.5px; line-height:1.65;}
+  .topic.open .topic-body{display:block;}
+  .topic-body ul{margin:6px 0 10px; padding-left:19px;}
+  .topic-body li{margin-bottom:3px;}
+  .formula{font-family:'JetBrains Mono',monospace; background:var(--maths-light); color:var(--maths); border-radius:6px; padding:9px 12px; margin:8px 0; font-size:13px; line-height:1.7; white-space:pre-wrap;}
+  .formula.physique{background:var(--physique-light); color:var(--physique);}
+  .formula.chimie{background:var(--chimie-light); color:var(--chimie);}
+  .formula.methode{background:var(--methode-light); color:var(--methode);}
+  .note{font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-top:8px;}
+
+  .resumebox{background:var(--gold-light); border:1px dashed var(--gold); border-radius:10px; padding:13px 15px; margin-top:14px; font-size:13px;}
+  .resumebox b{font-family:'Kalam',cursive; font-size:14.5px; display:block; margin-bottom:6px; color:#96731c;}
+  .resumebox ul{margin:0; padding-left:18px;}
+  .resumebox li{margin-bottom:3px;}
+
+  .progress-bar{height:6px; background:#EAEDF3; border-radius:4px; overflow:hidden; margin-bottom:16px;}
+  .progress-fill{height:100%; background:var(--maths); width:0%; transition:width .3s ease;}
+  .quiz-meta{display:flex; justify-content:space-between; font-size:11.5px; font-family:'JetBrains Mono',monospace; color:var(--ink-soft); margin-bottom:8px;}
+  .question-card{border:1px solid var(--line); border-radius:10px; padding:18px; background:#FAFBFD;}
+  .q-prompt{font-size:15px; font-weight:600; margin:0 0 15px;}
+  .option{display:block; width:100%; text-align:left; padding:11px 14px; margin-bottom:8px; border-radius:8px; border:1px solid var(--line); background:#fff; font-size:13.5px; cursor:pointer; color:var(--ink);}
+  .option:hover:not(:disabled){border-color:var(--maths);}
+  .option.correct{background:var(--ok-light); border-color:var(--ok); color:#1E5E3B;}
+  .option.incorrect{background:var(--bad-light); border-color:var(--bad); color:#7E2419;}
+  .option:disabled{cursor:default;}
+  .feedback{margin-top:12px; padding:12px 14px; border-radius:8px; font-size:13px; line-height:1.6; display:none;}
+  .feedback.show{display:block;}
+  .feedback.ok{background:var(--ok-light); color:#1E5E3B;}
+  .feedback.bad{background:var(--bad-light); color:#7E2419;}
+  .quiz-nav{display:flex; justify-content:flex-end; margin-top:15px;}
+  button.next{font-weight:700; font-size:12.5px; padding:9px 18px; border-radius:20px; border:none; background:var(--ink); color:#fff; display:none;}
+  button.next.show{display:inline-block;}
+
+  .score-screen{display:none; text-align:center; padding:26px 10px;}
+  .score-screen.show{display:block;}
+  .score-num{font-family:'Kalam',cursive; font-size:52px; font-weight:700; color:var(--maths); margin:0;}
+  .score-label{font-size:13.5px; color:var(--ink-soft); margin-top:2px;}
+  .badge-chip{display:inline-flex; align-items:center; gap:7px; background:var(--gold-light); border:1px solid rgba(201,146,43,0.4); border-radius:24px; padding:8px 16px; font-weight:700; font-size:12.5px; margin-top:12px; color:#7a5a19;}
+  button.retry{margin-top:16px; font-weight:600; font-size:12.5px; padding:9px 18px; border-radius:20px; border:1px solid var(--line); background:#fff;}
+
+  .prob-group{margin-bottom:20px;}
+  .prob-group h3{font-family:'Kalam',cursive; font-size:18px; margin:0 0 9px; color:var(--maths);}
+  .prob-group h3.physique{color:var(--physique);}
+  .prob-group h3.chimie{color:var(--chimie);}
+  .prob-group h3.methode{color:var(--methode);}
+  .prob{border:1px solid var(--line); border-radius:10px; padding:13px 15px; margin-bottom:9px; background:#FAFBFD;}
+  .prob-statement{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink); margin-bottom:9px;}
+  .reveal-btn{font-weight:600; font-size:12px; padding:6px 12px; border-radius:16px; border:1px solid var(--maths); color:var(--maths); background:#fff;}
+  .prob.physique .reveal-btn{border-color:var(--physique); color:var(--physique);}
+  .prob.chimie .reveal-btn{border-color:var(--chimie); color:var(--chimie);}
+  .solution{display:none; margin-top:9px; padding:10px 12px; background:var(--ok-light); border-radius:8px; font-size:13px; line-height:1.6; color:#1E5E3B;}
+  .solution.show{display:block;}
+
+  /* ---------- formulaire ---------- */
+  .searchbox{display:flex; align-items:center; gap:9px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 14px; margin-bottom:14px;}
+  .searchbox input{border:none; outline:none; font-size:13.5px; width:100%; font-family:'Inter',sans-serif; color:var(--ink); background:none;}
+  .filterrow{display:flex; gap:7px; margin-bottom:14px; flex-wrap:wrap;}
+  .filterchip{font-size:11.5px; font-weight:600; padding:6px 13px; border-radius:16px; border:1px solid var(--line); background:#fff; color:var(--ink-soft);}
+  .filterchip.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .formentry{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 15px; margin-bottom:9px;}
+  .formentry .fe-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .formentry .fe-name{font-weight:700; font-size:13.5px;}
+  .formentry .fe-cat{font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:.06em; padding:2px 8px; border-radius:10px;}
+  .formentry .fe-formula{font-family:'JetBrains Mono',monospace; font-size:13px; margin-top:7px; padding:8px 10px; border-radius:7px; white-space:pre-wrap; line-height:1.6;}
+  .formentry .fe-note{font-size:11.5px; color:var(--ink-faint); margin-top:6px; font-style:italic;}
+
+  /* ---------- mistakes ---------- */
+  .mistakecard{background:var(--card); border:1px solid var(--line); border-left:3px solid var(--bad); border-radius:0 12px 12px 0; padding:13px 15px; margin-bottom:9px;}
+  .mistakecard .mtag{font-family:'JetBrains Mono',monospace; font-size:9.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; margin-bottom:5px;}
+  .mistakecard .mq{font-size:13px; font-weight:600; margin-bottom:5px;}
+  .mistakecard .ma{font-size:12px; color:var(--ok);}
+  .emptystate{text-align:center; padding:36px 20px; color:var(--ink-faint);}
+  .emptystate .es-ic{font-size:32px; margin-bottom:10px;}
+  .emptystate p{font-size:13px; line-height:1.5;}
+
+  .backbtn{display:inline-flex; align-items:center; gap:6px; color:var(--ink-soft); font-size:13px; font-weight:600; margin-bottom:14px; background:none; border:none; padding:0;}
+
+  @media(min-width:700px){
+    .dashrow{flex-wrap:nowrap;}
+  }
+
+  /* ---------- terminale : chapitres ---------- */
+  .subjecthead{display:flex; align-items:center; gap:8px; margin:20px 0 10px;}
+  .subjecthead h3{font-family:'Kalam',cursive; font-size:16px; margin:0;}
+  .subjectdot{width:9px;height:9px;border-radius:50%;}
+  .chapgrid{display:flex; flex-direction:column; gap:9px;}
+  .chapcard{
+    display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line);
+    border-radius:12px; padding:13px 14px; text-align:left; width:100%;
+  }
+  .chapcard .ci{width:40px;height:40px;border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;}
+  .chapcard .ct{font-weight:700; font-size:13.5px;}
+  .chapcard .cs{font-size:11px; color:var(--ink-faint); margin-top:2px;}
+  .chapcard .carrow{font-size:14px; color:var(--ink-faint); flex-shrink:0;}
+
+  .chapterhead{margin-bottom:16px;}
+  .chaptertag{font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; padding:3px 10px; border-radius:10px; display:inline-block;}
+  .chapterhead h1{font-family:'Kalam',cursive; font-size:23px; margin:10px 0 0;}
+
+  .cblock{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:17px; margin-bottom:13px;}
+  .cblock h3{font-family:'Kalam',cursive; font-size:15.5px; margin:0 0 11px; display:flex; align-items:center; gap:7px;}
+  .notionlist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+  .notionlist li{display:flex; gap:9px; font-size:13.5px; line-height:1.55;}
+  .notionlist li::before{content:"▸"; color:var(--maths); flex-shrink:0;}
+
+  .vocabgrid{display:flex; flex-direction:column; gap:9px;}
+  .vocabitem{border-left:3px solid var(--methode); background:var(--methode-light); border-radius:0 8px 8px 0; padding:9px 12px;}
+  .vocabitem b{font-size:13px; display:block; margin-bottom:2px;}
+  .vocabitem span{font-size:12.5px; color:var(--ink-soft); line-height:1.5;}
+
+  .piegebox{background:var(--bad-light); border:1px dashed var(--bad); border-radius:10px; padding:13px 15px; font-size:13px; color:#7E2419; line-height:1.55;}
+  .piegebox b{display:block; font-family:'Kalam',cursive; font-size:14px; margin-bottom:4px;}
+
+  .exemplebox{background:var(--maths-light); border-radius:10px; padding:13px 15px; font-size:13px; line-height:1.6;}
+  .exemplebox .ex-q{font-weight:600; margin-bottom:7px;}
+  .exemplebox .ex-a{color:var(--ink-soft); font-family:'JetBrains Mono',monospace; font-size:12.5px; white-space:pre-wrap;}
+
+  /* ---------- référence (formulaire + lexique) ---------- */
+  .reftabs{display:flex; gap:8px; margin-bottom:14px;}
+  .reftab{flex:1; font-weight:700; font-size:13px; padding:10px; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--ink-soft); text-align:center;}
+  .reftab.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .refpanel{display:none;}
+  .refpanel.active{display:block;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand" onclick="goHome()"><span class="pin"></span><div><b>Carnet Terminale</b><small>MATHS · PHYSIQUE-CHIMIE</small></div></div>
+  <button class="icon-btn" onclick="showView('formulaire')" aria-label="Formulaire">🔎</button>
+</div>
+
+<div class="wrap">
+
+  <!-- ================= ACCUEIL ================= -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-inner">
+        <p class="kicker">Semaine de remise à niveau</p>
+        <h1 id="home-title">Ton carnet, jour par jour</h1>
+        <p class="sub">Fiche de révision → quiz de vérification → problèmes à résoudre. Objectif : arriver en Terminale spé Maths / Physique-Chimie avec des bases solides.</p>
+
+        <div class="dashrow">
+          <div class="statcard ring">
+            <svg width="46" height="46" id="home-ring"><circle cx="23" cy="23" r="19" fill="none" stroke="#EAEDF3" stroke-width="6"/><circle id="home-ring-fill" cx="23" cy="23" r="19" fill="none" stroke="#2E5EAA" stroke-width="6" stroke-linecap="round" transform="rotate(-90 23 23)"/></svg>
+            <div><div class="sv" id="home-days-done">0/7</div><div class="sl">jours faits</div></div>
+          </div>
+          <div class="statcard"><div class="sv" id="home-avg">—</div><div class="sl">score moyen</div></div>
+          <div class="statcard"><div class="sv" id="home-mistakes-num">0</div><div class="sl">à revoir</div></div>
+        </div>
+
+        <div class="weekstrip" id="week-strip"></div>
+
+        <div class="todaybox" id="today-box"></div>
+      </div>
+    </div>
+
+    <div class="quicklinks">
+      <button class="quicklink" onclick="showView('terminale')"><div class="qi">🎓</div><div><div class="qt">Fiches de Terminale</div><div class="qs">Chapitres capitaux</div></div></button>
+      <button class="quicklink" onclick="showView('mistakes')"><div class="qi">🔁</div><div><div class="qt">À revoir</div><div class="qs" id="mistake-quick-label">Mes erreurs</div></div></button>
+    </div>
+
+    <div class="sectionhead"><h2>Les 7 jours</h2></div>
+    <div id="day-list" style="display:flex; flex-direction:column; gap:9px;"></div>
+
+    <p style="text-align:center; font-size:11px; color:var(--ink-faint); margin-top:26px; line-height:1.6;">
+      Ce carnet est un support de remise à niveau personnel.<br>Il ne remplace pas les cours et exercices donnés par tes professeurs.
+    </p>
+  </section>
+
+  <!-- ================= JOUR (carnet existant) ================= -->
+  <section id="view-day" class="view">
+    <button class="backbtn" onclick="goHome()">← Accueil</button>
+    <div class="sheet">
+      <header>
+        <p class="day-title" id="dayTitle">Carnet du jour</p>
+        <p class="day-theme" id="dayThemeText"></p>
+      </header>
+
+      <nav class="tabs">
+        <div class="tab active" data-tab="fiche" onclick="selectTab('fiche')">📘 Fiche</div>
+        <div class="tab" data-tab="quiz" onclick="selectTab('quiz')">✅ Quiz <span class="count" id="quizCount"></span></div>
+        <div class="tab" data-tab="problemes" onclick="selectTab('problemes')">✏️ Problèmes <span class="count" id="probCount"></span></div>
+      </nav>
+
+      <section class="panel active" id="panel-fiche"></section>
+
+      <section class="panel" id="panel-quiz">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="quiz-meta"><span id="qCounter"></span><span id="qScore"></span></div>
+        <div class="question-card" id="questionCard"></div>
+        <div class="quiz-nav"><button class="next" id="nextBtn" onclick="nextQuestion()">Question suivante</button></div>
+        <div class="score-screen" id="scoreScreen">
+          <p class="score-num" id="finalScore">0/0</p>
+          <p class="score-label" id="finalLabel">résultat</p>
+          <div id="badgeZone"></div>
+          <div><button class="retry" onclick="restartQuiz()">Refaire le quiz</button></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-problemes"></section>
+    </div>
+  </section>
+
+  <!-- ================= TERMINALE : LISTE DES CHAPITRES ================= -->
+  <section id="view-terminale" class="view">
+    <button class="backbtn" onclick="goHome()">← Accueil</button>
+    <h1 style="font-family:'Kalam',cursive; font-size:22px; margin-bottom:4px;">🎓 Fiches de Terminale</h1>
+    <p style="font-size:12.5px; color:var(--ink-faint); margin-bottom:6px;">Les chapitres capitaux de l'année : notions clés, vocabulaire, formules, méthode, pièges fréquents.</p>
+    <div id="terminale-list"></div>
+  </section>
+
+  <!-- ================= TERMINALE : DÉTAIL D'UN CHAPITRE ================= -->
+  <section id="view-chapter" class="view">
+    <button class="backbtn" onclick="showView('terminale')">← Fiches de Terminale</button>
+    <div id="chapter-content"></div>
+  </section>
+
+  <!-- ================= RÉFÉRENCE : FORMULAIRE + VOCABULAIRE ================= -->
+  <section id="view-formulaire" class="view">
+    <button class="backbtn" onclick="goHome()">← Accueil</button>
+    <h1 style="font-family:'Kalam',cursive; font-size:22px; margin-bottom:4px;">📚 Référence</h1>
+    <p style="font-size:12.5px; color:var(--ink-faint); margin-bottom:14px;">Toutes les formules et tout le vocabulaire de l'année, en un seul endroit.</p>
+    <div class="reftabs">
+      <div class="reftab active" data-reftab="formules" onclick="selectRefTab('formules')">📐 Formules</div>
+      <div class="reftab" data-reftab="lexique" onclick="selectRefTab('lexique')">🔤 Vocabulaire</div>
+    </div>
+
+    <div class="refpanel active" id="refpanel-formules">
+      <div class="searchbox"><span>🔎</span><input type="text" id="form-search" placeholder="Chercher une formule…" oninput="renderFormulaire()"></div>
+      <div class="filterrow" id="form-filters"></div>
+      <div id="form-list"></div>
+    </div>
+
+    <div class="refpanel" id="refpanel-lexique">
+      <div class="searchbox"><span>🔎</span><input type="text" id="lex-search" placeholder="Chercher un terme…" oninput="renderLexique()"></div>
+      <div class="filterrow" id="lex-filters"></div>
+      <div id="lex-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= À REVOIR ================= -->
+  <section id="view-mistakes" class="view">
+    <button class="backbtn" onclick="goHome()">← Accueil</button>
+    <h1 style="font-family:'Kalam',cursive; font-size:22px; margin-bottom:4px;">🔁 À revoir</h1>
+    <p style="font-size:12.5px; color:var(--ink-faint); margin-bottom:16px;">Les questions où tu t'es trompé, classées par jour.</p>
+    <div id="mistakes-list"></div>
+  </section>
+
+</div>
+
+<div class="bottomnav">
+  <button class="navbtn" data-nav="home" onclick="goHome()"><span class="ic">🏠</span>Accueil</button>
+  <button class="navbtn" data-nav="terminale" onclick="showView('terminale')"><span class="ic">🎓</span>Terminale</button>
+  <button class="navbtn" data-nav="formulaire" onclick="showView('formulaire')"><span class="ic">📚</span>Référence</button>
+  <button class="navbtn" data-nav="mistakes" onclick="showView('mistakes')"><span class="ic">🔁</span>À revoir</button>
+</div>
+
+<script>
+const F = (cls, text) => `<div class="formula ${cls}">${text}</div>`;
+
+/* =========================================================================
+   CONTENU DE LA SEMAINE (fiches, quiz, problèmes)
+   ========================================================================= */
+const DAYS = {
+lundi: {
+  label:"Lundi", theme:"Bases : calcul littéral, équations, physique",
+  resume:["Priorité opératoire : parenthèses → puissances/racines → × ÷ → + −.","Toujours convertir les unités avant de calculer en physique.","Δ<0 : pas de solution réelle ; multiplier par un négatif inverse une inégalité."],
+  topics:[
+    {cls:"maths", title:"Calcul littéral — puissances, racines, identités", body:
+      `<p><strong>Priorités :</strong> parenthèses → puissances/racines → × ÷ → + −</p>` +
+      F("","aⁿ × aᵐ = aⁿ⁺ᵐ\naⁿ ÷ aᵐ = aⁿ⁻ᵐ\n(aⁿ)ᵐ = aⁿˣᵐ\na⁻ⁿ = 1 / aⁿ\na⁰ = 1") +
+      F("","√(a×b) = √a × √b\n√(a/b) = √a / √b\n(√a)² = a") +
+      F("","(a+b)² = a² + 2ab + b²\n(a−b)² = a² − 2ab + b²\n(a+b)(a−b) = a² − b²") +
+      `<p class="note">Réflexe : chercher d'abord un facteur commun avant de penser aux identités remarquables.</p>`},
+    {cls:"maths", title:"Équations et inéquations", body:
+      F("","Δ = b² − 4ac\nΔ > 0 → x = (−b ± √Δ) / 2a\nΔ = 0 → x = −b / 2a\nΔ < 0 → pas de solution réelle") +
+      `<p><strong>Tableau de signes :</strong> signe de chaque facteur → valeurs qui annulent → règle des signes par intervalle.</p>` +
+      `<p class="note">Piège : multiplier/diviser par un négatif inverse le sens de l'inégalité.</p>`},
+    {cls:"physique", title:"Unités et conversions", body:
+      F("physique","1 km = 1000 m        1 h = 3600 s\n1 kg = 1000 g          1 L = 1000 mL\n1 A = 1000 mA         1 kW = 1000 W\n1 kWh = 3 600 000 J\nkm/h → m/s : diviser par 3,6") +
+      `<p class="note">Réflexe n°1 : toujours convertir les unités AVANT de calculer.</p>`},
+    {cls:"physique", title:"Formules fondamentales", body:
+      F("physique","v = d / t\nP = m × g\nP = U × I\nU = R × I\nE = P × t")}
+  ],
+  questions:[
+    {q:"Quel est l'ordre correct des priorités opératoires ?", opts:["Parenthèses → puissances/racines → × ÷ → + −","+ − → × ÷ → parenthèses","× ÷ → parenthèses → + −","Toujours de gauche à droite"], correct:0, exp:"Parenthèses, puis puissances/racines, puis × ÷, puis + −."},
+    {q:"a⁻ⁿ est égal à :", opts:["−aⁿ","1 / aⁿ","aⁿ","0"], correct:1, exp:"Exposant négatif = inverse : a⁻ⁿ = 1/aⁿ."},
+    {q:"(a − b)² développé donne :", opts:["a² − b²","a² + 2ab + b²","a² − 2ab + b²","a² − ab + b²"], correct:2, exp:"Ne pas oublier le double produit −2ab."},
+    {q:"Si Δ < 0, l'équation ax²+bx+c=0 a :", opts:["Deux solutions","Une solution","Aucune solution réelle","On ne peut rien dire"], correct:2, exp:"Δ négatif → pas de racine carrée réelle."},
+    {q:"Multiplier une inéquation par un négatif :", opts:["Ne change rien","Inverse le sens","La transforme en équation","Rend le résultat faux"], correct:1, exp:"C'est le piège classique des inéquations."},
+    {q:"72 km/h en m/s :", opts:["72","7,2","20","259,2"], correct:2, exp:"72 ÷ 3,6 = 20 m/s."},
+    {q:"1 kWh équivaut à :", opts:["1 000 J","3 600 J","3 600 000 J","1 000 000 J"], correct:2, exp:"1000 W × 3600 s = 3 600 000 J."},
+    {q:"La loi d'Ohm s'écrit :", opts:["P = UI","U = RI","E = Pt","P = mg"], correct:1, exp:"U = R × I."},
+    {q:"v = d/t représente :", opts:["Le poids","La vitesse","L'énergie","La puissance"], correct:1, exp:"Vitesse = distance / temps."},
+    {q:"Réflexe le plus important avant un calcul physique :", opts:["Calculer vite","Convertir les unités avant","Arrondir dès le début","Ignorer les unités"], correct:1, exp:"Toujours convertir avant de calculer."}
+  ],
+  problems:[
+    {title:"Calcul littéral", cls:"maths", items:[
+      {s:"Développer : A = (3x − 2)(x + 5)", sol:"A = 3x² + 15x − 2x − 10 = 3x² + 13x − 10"},
+      {s:"Développer : B = (2x − 3)²", sol:"B = 4x² − 12x + 9"},
+      {s:"Factoriser : C = x² − 16", sol:"C = (x − 4)(x + 4)"},
+      {s:"Factoriser : D = 3x² + 12x", sol:"D = 3x(x + 4)"}
+    ]},
+    {title:"Équations et inéquations", cls:"maths", items:[
+      {s:"Résoudre : 3x − 7 = 2x + 5", sol:"x = 12"},
+      {s:"Résoudre : x² − 5x + 6 = 0", sol:"Δ=1, x = 3 ou x = 2"},
+      {s:"Résoudre : 2x² − 8 > 0", sol:"x² > 4 → x ∈ ]−∞;−2[ ∪ ]2;+∞["}
+    ]},
+    {title:"Physique — conversions", cls:"physique", items:[
+      {s:"Convertir : 72 km/h → m/s", sol:"72 ÷ 3,6 = 20 m/s"},
+      {s:"Convertir : 350 mA → A", sol:"350 ÷ 1000 = 0,35 A"}
+    ]}
+  ]
+},
+mardi: {
+  label:"Mardi", theme:"Fonctions et mécanique",
+  resume:["Dériver donne le signe de f' → les variations de f.","La tangente en a : y = f'(a)(x−a) + f(a).","2ème loi de Newton : ΣF = m × a."],
+  topics:[
+    {cls:"maths", title:"Fonctions : image, antécédent, lecture graphique", body:
+      `<p>Image de a par f : f(a). Antécédent de k : valeur x telle que f(x) = k.</p>` +
+      `<p class="note">Toujours vérifier le domaine de définition avant de calculer.</p>`},
+    {cls:"maths", title:"Dérivation", body:
+      F("","(xⁿ)' = n·xⁿ⁻¹\n(ax+b)' = a\n(u+v)' = u' + v'") +
+      `<p>Signe de f' → variations de f. f'(x)&gt;0 → f croissante ; f'(x)&lt;0 → f décroissante.</p>` +
+      `<p>Tangente en a : y = f'(a)(x − a) + f(a)</p>`},
+    {cls:"physique", title:"Mouvement", body:
+      F("physique","v = d / t\na = Δv / Δt") +
+      `<p>Mouvement uniforme : vitesse constante. Mouvement accéléré : vitesse augmente.</p>`},
+    {cls:"physique", title:"Forces et deuxième loi de Newton", body:
+      F("physique","ΣF = m × a") +
+      `<p>Poids : P = mg. Autres forces : réaction du support, tension, frottements.</p>`}
+  ],
+  questions:[
+    {q:"Un antécédent de k par f est :", opts:["f(k)","Une valeur x telle que f(x) = k","La dérivée en k","Le domaine de f"], correct:1, exp:"C'est une valeur x qui donne f(x)=k."},
+    {q:"(xⁿ)' est égal à :", opts:["n·xⁿ⁻¹","xⁿ⁻¹","n·xⁿ","xⁿ⁺¹"], correct:0, exp:"Règle de dérivation des puissances."},
+    {q:"(ax+b)' = ?", opts:["ax","a","b","0"], correct:1, exp:"La dérivée d'une fonction affine est son coefficient directeur a."},
+    {q:"Si f'(x) > 0 sur un intervalle, f est :", opts:["Croissante","Décroissante","Constante","Nulle"], correct:0, exp:"Dérivée positive → fonction croissante."},
+    {q:"Équation de la tangente en a :", opts:["y = f(a)","y = f'(a)(x−a) + f(a)","y = f'(a)","y = f(x−a)"], correct:1, exp:"C'est la formule de la tangente en un point."},
+    {q:"Un mouvement uniforme a :", opts:["Une vitesse constante","Une vitesse nulle","Une accélération constante non nulle","Une trajectoire circulaire"], correct:0, exp:"Uniforme = vitesse constante."},
+    {q:"L'accélération se calcule par :", opts:["a = d/t","a = Δv/Δt","a = m×v","a = F+m"], correct:1, exp:"Variation de vitesse sur variation de temps."},
+    {q:"La deuxième loi de Newton s'écrit :", opts:["ΣF = m/a","ΣF = m × a","ΣF = a/m","ΣF = m + a"], correct:1, exp:"Somme des forces = masse × accélération."}
+  ],
+  problems:[
+    {title:"Fonctions", cls:"maths", items:[
+      {s:"f(x) = x² − 4x + 3. Calculer f(0).", sol:"f(0) = 3"},
+      {s:"Calculer f(2).", sol:"f(2) = 4 − 8 + 3 = −1"},
+      {s:"Trouver les antécédents de 0.", sol:"Δ = 16−12 = 4 → x = 3 ou x = 1"},
+      {s:"Donner le sommet et les variations.", sol:"Sommet (2 ; −1). Décroissante sur ]−∞;2], croissante sur [2;+∞["}
+    ]},
+    {title:"Dérivation", cls:"maths", items:[
+      {s:"Dériver f(x) = 3x⁴ − 2x² + 7x − 1", sol:"f'(x) = 12x³ − 4x + 7"},
+      {s:"Dériver g(x) = 1/x", sol:"g'(x) = −1/x²"},
+      {s:"Étudier les variations de f(x) = x³ − 3x² − 9x + 2", sol:"f'(x)=3(x−3)(x+1) ; croissante sur ]−∞;−1], décroissante sur [−1;3], croissante sur [3;+∞["}
+    ]},
+    {title:"Mécanique", cls:"physique", items:[
+      {s:"Une voiture parcourt 150 m en 6 s. Vitesse en m/s puis km/h.", sol:"v = 150/6 = 25 m/s = 90 km/h"},
+      {s:"Une voiture passe de 10 à 30 m/s en 5 s. Accélération ?", sol:"a = (30−10)/5 = 4 m/s²"},
+      {s:"Objet de 2 kg soumis à une force de 10 N. Accélération ?", sol:"a = F/m = 10/2 = 5 m/s²"}
+    ]}
+  ]
+},
+mercredi: {
+  label:"Mercredi", theme:"Exponentielle et énergie",
+  resume:["eˣ est sa propre dérivée : (eˣ)' = eˣ.","Em = Ec + Ep, avec Ec=½mv² et Ep=mgh.","Le rendement η est toujours compris entre 0 et 1."],
+  topics:[
+    {cls:"maths", title:"Fonction exponentielle", body:
+      F("","e⁰ = 1\ne^(a+b) = eᵃ × eᵇ\ne⁻ᵃ = 1 / eᵃ\n(eˣ)' = eˣ")},
+    {cls:"maths", title:"Étude de fonction avec exponentielle", body:
+      `<p>Méthode : calculer la dérivée, étudier son signe, en déduire les variations, puis chercher un extremum.</p>`},
+    {cls:"physique", title:"Énergie", body:
+      F("physique","Ec = ½ × m × v²\nEp = m × g × h\nEm = Ec + Ep\nP = E / t")},
+    {cls:"physique", title:"Puissance et rendement", body:
+      F("physique","η = E utile / E reçue") +
+      `<p class="note">Le rendement est toujours compris entre 0 et 1 (ou 0 % et 100 %).</p>`}
+  ],
+  questions:[
+    {q:"e⁰ est égal à :", opts:["0","1","e","Indéfini"], correct:1, exp:"Toute puissance nulle vaut 1."},
+    {q:"e^(a+b) est égal à :", opts:["eᵃ + eᵇ","eᵃ × eᵇ","eᵃ⁻ᵇ","eᵃᵇ"], correct:1, exp:"On additionne les exposants → on multiplie les exponentielles."},
+    {q:"e⁻ᵃ est égal à :", opts:["−eᵃ","1/eᵃ","eᵃ","0"], correct:1, exp:"Exposant négatif = inverse."},
+    {q:"La dérivée de eˣ est :", opts:["eˣ","x·eˣ⁻¹","1","eˣ⁻¹"], correct:0, exp:"eˣ est sa propre dérivée."},
+    {q:"L'énergie cinétique est donnée par :", opts:["mgh","½mv²","UI","Pt"], correct:1, exp:"Ec = ½ m v²."},
+    {q:"L'énergie potentielle de pesanteur est :", opts:["½mv²","mgh","Pt","UI"], correct:1, exp:"Ep = m g h."},
+    {q:"L'énergie mécanique Em est :", opts:["Ec × Ep","Ec + Ep","Ec − Ep","Ec / Ep"], correct:1, exp:"Em = Ec + Ep."},
+    {q:"Le rendement η est toujours :", opts:["Supérieur à 1","Compris entre 0 et 1","Négatif","Égal à 1"], correct:1, exp:"Un système ne peut pas restituer plus d'énergie qu'il n'en reçoit."}
+  ],
+  problems:[
+    {title:"Exponentielle", cls:"maths", items:[
+      {s:"Simplifier : e³ × e⁵", sol:"e⁸"},
+      {s:"Simplifier : e² / e⁷", sol:"e⁻⁵"},
+      {s:"Résoudre : eˣ = 5", sol:"x = ln(5) ≈ 1,61"},
+      {s:"Étudier complètement f(x) = x·e⁻ˣ (dérivée, signe, variations, maximum).", sol:"f'(x) = e⁻ˣ(1−x). f'(x)>0 pour x<1, f'(x)<0 pour x>1. Maximum en x=1 : f(1)=1/e."}
+    ]},
+    {title:"Énergie", cls:"physique", items:[
+      {s:"Une voiture de 1500 kg roule à 20 m/s. Calculer Ec.", sol:"Ec = 0,5 × 1500 × 20² = 300 000 J"},
+      {s:"Un moteur reçoit 10 000 J et fournit 7 500 J. Calculer son rendement.", sol:"η = 7500/10000 = 0,75 = 75 %"}
+    ]}
+  ]
+},
+jeudi: {
+  label:"Jeudi", theme:"Suites et électricité",
+  resume:["Arithmétique : uₙ=u₀+n×r. Géométrique : uₙ=u₀×qⁿ.","Récurrence : initialisation, hérédité, conclusion.","En série, les résistances s'additionnent."],
+  topics:[
+    {cls:"maths", title:"Suites", body:
+      F("","Arithmétique : uₙ = u₀ + n×r\nGéométrique : uₙ = u₀ × qⁿ")},
+    {cls:"maths", title:"Raisonnement par récurrence", body:
+      `<p>Trois étapes : <strong>initialisation</strong> (vérifier pour le premier rang), <strong>hérédité</strong> (supposer vrai au rang n, montrer au rang n+1), <strong>conclusion</strong>.</p>`},
+    {cls:"physique", title:"Électricité", body:
+      F("physique","U = R × I\nP = U × I\nE = P × t") +
+      `<p>Loi des nœuds : somme des courants entrants = somme des courants sortants. En série les résistances s'additionnent.</p>`}
+  ],
+  questions:[
+    {q:"Formule d'une suite arithmétique :", opts:["uₙ = u₀ × qⁿ","uₙ = u₀ + n×r","uₙ = u₀ − r","uₙ = n × u₀"], correct:1, exp:"On ajoute la raison r à chaque rang."},
+    {q:"Formule d'une suite géométrique :", opts:["uₙ = u₀ + n×r","uₙ = u₀ × qⁿ","uₙ = u₀ / q","uₙ = q × n"], correct:1, exp:"On multiplie par la raison q à chaque rang."},
+    {q:"Les trois étapes d'une récurrence sont :", opts:["Init, hérédité, conclusion","Calcul, vérification, réponse","Hypothèse, preuve, résultat","Début, milieu, fin"], correct:0, exp:"Initialisation, hérédité, conclusion."},
+    {q:"La loi d'Ohm s'écrit :", opts:["U = RI","P = UI","E = Pt","I = UR"], correct:0, exp:"U = R × I."},
+    {q:"La puissance électrique est :", opts:["P = R/I","P = UI","P = U/I","P = U+I"], correct:1, exp:"P = U × I."},
+    {q:"L'énergie électrique consommée est :", opts:["E = Pt","E = U/t","E = P/t","E = Rt"], correct:0, exp:"E = P × t."},
+    {q:"En série, les résistances :", opts:["S'additionnent","Se multiplient","S'annulent","Restent égales"], correct:0, exp:"La résistance équivalente en série est la somme des résistances."},
+    {q:"Avec u₀=5 et r=3, u₁ vaut :", opts:["5","8","15","3"], correct:1, exp:"u₁ = u₀ + r = 5 + 3 = 8."}
+  ],
+  problems:[
+    {title:"Suites", cls:"maths", items:[
+      {s:"Suite arithmétique u₀=5, r=3. Calculer u₁₀.", sol:"u₁₀ = 5 + 10×3 = 35"},
+      {s:"Suite géométrique v₀=2, q=1,5. Calculer v₈.", sol:"v₈ = 2 × 1,5⁸ ≈ 51,26"},
+      {s:"Démontrer par récurrence : 1+2+...+n = n(n+1)/2", sol:"Init n=1 : 1 = 1. Hérédité : si vrai au rang n, somme(n+1) = n(n+1)/2+(n+1) = (n+1)(n+2)/2, donc vrai au rang n+1. Conclusion : vrai pour tout n≥1."}
+    ]},
+    {title:"Électricité", cls:"physique", items:[
+      {s:"Résistance de 20 Ω traversée par 0,5 A. Calculer U.", sol:"U = 20 × 0,5 = 10 V"},
+      {s:"Calculer la puissance consommée.", sol:"P = U × I = 10 × 0,5 = 5 W"}
+    ]}
+  ]
+},
+vendredi: {
+  label:"Vendredi", theme:"Probabilités et chimie",
+  resume:["P_A(B) = P(A∩B)/P(A) ; indépendance si P(A∩B)=P(A)×P(B).","Loi binomiale : P(X=k) = C(n,k)×pᵏ×(1−p)ⁿ⁻ᵏ.","n = m/M et C = n/V pour la quantité de matière et la concentration."],
+  topics:[
+    {cls:"maths", title:"Probabilités", body:
+      F("","P_A(B) = P(A∩B) / P(A)") +
+      `<p>Sur un arbre pondéré, la somme des probabilités partant d'un même nœud vaut 1. A et B sont indépendants si P(A∩B) = P(A)×P(B).</p>`},
+    {cls:"maths", title:"Loi binomiale", body:
+      `<p>X ~ B(n,p)</p>` +
+      F("","P(X=k) = C(n,k) × pᵏ × (1−p)ⁿ⁻ᵏ")},
+    {cls:"chimie", title:"Quantité de matière", body:
+      F("chimie","n = m / M\nC = n / V")},
+    {cls:"chimie", title:"Tableau d'avancement", body:
+      `<p>Le réactif limitant est celui qui s'épuise en premier. Il fixe l'avancement maximal de la réaction.</p>`}
+  ],
+  questions:[
+    {q:"La probabilité conditionnelle de B sachant A s'écrit :", opts:["P(A)×P(B)","P(A∩B)/P(A)","P(A)+P(B)","P(A∪B)"], correct:1, exp:"P_A(B) = P(A∩B)/P(A)."},
+    {q:"X ~ B(n,p) signifie que X suit :", opts:["Une loi normale","Une loi binomiale de paramètres n et p","Une suite arithmétique","Une fonction exponentielle"], correct:1, exp:"C'est la notation de la loi binomiale."},
+    {q:"n = m/M permet de calculer :", opts:["La concentration","La quantité de matière","Le volume","La masse molaire"], correct:1, exp:"n (mol) = masse / masse molaire."},
+    {q:"C = n/V représente :", opts:["La quantité de matière","La concentration","Le rendement","La vitesse"], correct:1, exp:"C'est la concentration molaire."},
+    {q:"Le réactif limitant est celui qui :", opts:["Est en excès","S'épuise en premier","N'intervient pas dans la réaction","A la plus grande masse molaire"], correct:1, exp:"Il détermine l'avancement maximal."},
+    {q:"Sur un arbre pondéré, la somme des probabilités à un même nœud vaut :", opts:["0","0,5","1","Cela dépend"], correct:2, exp:"La somme des branches issues d'un nœud vaut toujours 1."},
+    {q:"A et B sont indépendants si :", opts:["P(A∩B) = P(A)+P(B)","P(A∩B) = P(A)×P(B)","P(A∩B) = 0","P(A) = P(B)"], correct:1, exp:"C'est la définition de l'indépendance."},
+    {q:"L'événement contraire de A vérifie :", opts:["P(A)+P(Ā)=1","P(A)=P(Ā)","P(A)−P(Ā)=1","P(A)×P(Ā)=1"], correct:0, exp:"P(A) + P(Ā) = 1."}
+  ],
+  problems:[
+    {title:"Probabilités", cls:"maths", items:[
+      {s:"60 % de clients particuliers (20 % achètent A), 40 % de professionnels (50 % achètent A). Calculer P(A).", sol:"P(A) = 0,6×0,2 + 0,4×0,5 = 0,12+0,20 = 0,32"},
+      {s:"p=0,7, n=10. Calculer P(X=7).", sol:"P(X=7) = C(10,7)×0,7⁷×0,3³ ≈ 0,267"}
+    ]},
+    {title:"Chimie", cls:"chimie", items:[
+      {s:"18 g d'eau, M(H₂O) = 18 g/mol. Calculer n.", sol:"n = 18/18 = 1 mol"},
+      {s:"Une solution contient 0,2 mol dans 500 mL. Calculer sa concentration.", sol:"C = 0,2 / 0,5 = 0,4 mol/L"}
+    ]}
+  ]
+},
+samedi: {
+  label:"Samedi", theme:"Grosse journée de consolidation (mini-DS)",
+  resume:["Lire tout le sujet avant de commencer, traiter d'abord ce que tu maîtrises.","Vérifier unités, chiffres significatifs et ordre de grandeur avant de rendre.","Ne jamais oublier le ± dans √Δ ni un facteur dans un tableau de signes."],
+  topics:[
+    {cls:"methode", title:"Comment aborder un DS", body:
+      `<ul><li>Lire tout le sujet avant de commencer.</li><li>Traiter d'abord les questions que tu maîtrises.</li><li>Gérer le temps : ne pas bloquer 15 min sur une seule question.</li><li>Vérifier les unités et l'ordre de grandeur avant de rendre.</li></ul>`},
+    {cls:"maths", title:"Erreurs fréquentes à surveiller", body:
+      `<ul><li>Tableau de signes mal construit (facteurs oubliés).</li><li>Oublier le ± dans √Δ.</li><li>Erreur de signe en développant un carré.</li></ul>`},
+    {cls:"physique", title:"Check-list physique-chimie avant de rendre", body:
+      `<ul><li>Unités cohérentes du début à la fin du calcul.</li><li>Chiffres significatifs cohérents avec les données.</li><li>Résultat plausible (ordre de grandeur réaliste).</li></ul>`}
+  ],
+  questions:[
+    {q:"Avant de commencer un DS, il faut :", opts:["Foncer sur la question 1","Lire tout le sujet","Ne rien lire et improviser","Faire les calculs au brouillon uniquement à la fin"], correct:1, exp:"Lire l'ensemble permet de répartir le temps intelligemment."},
+    {q:"Si Δ = 4, alors √Δ vaut :", opts:["4","2","−2","16"], correct:1, exp:"√4 = 2."},
+    {q:"(a+b)² développé donne :", opts:["a² + b²","a² + 2ab + b²","a² − 2ab + b²","a² − b²"], correct:1, exp:"Identité remarquable de base."},
+    {q:"Avant de rendre une copie de physique, il faut vérifier :", opts:["L'orthographe uniquement","Les unités et l'ordre de grandeur","Rien, c'est inutile","La couleur du stylo"], correct:1, exp:"Cohérence des unités et plausibilité du résultat."},
+    {q:"Une vitesse de 400 m/s pour une voiture est :", opts:["Réaliste","Totalement improbable, à revérifier","Toujours correcte","Impossible à estimer"], correct:1, exp:"Ordre de grandeur incohérent : signe d'une erreur de calcul ou d'unité."},
+    {q:"f'(x) = 3(x−3)(x+1) s'annule pour :", opts:["x=3 et x=−1","x=3 et x=1","x=−3 et x=1","x=0 uniquement"], correct:0, exp:"Chaque facteur nul donne une racine : x=3 ou x=−1."},
+    {q:"1 kWh en joules :", opts:["1000 J","3600 J","3 600 000 J","36 000 J"], correct:2, exp:"1 kWh = 1000 W × 3600 s."},
+    {q:"U = RI est la loi :", opts:["De Newton","D'Ohm","De la gravitation","De Coulomb"], correct:1, exp:"C'est la loi d'Ohm."}
+  ],
+  problems:[
+    {title:"Mini-DS Maths", cls:"maths", items:[
+      {s:"Factoriser puis résoudre : x² − 9 = 0", sol:"(x−3)(x+3)=0 → x=3 ou x=−3"},
+      {s:"Étudier le signe de f(x) = (x−1)(x+2) sur ℝ.", sol:"f(x)>0 pour x<−2 ou x>1 ; f(x)<0 pour −2<x<1 ; f(x)=0 en x=−2 et x=1"}
+    ]},
+    {title:"Mini-DS Physique-Chimie", cls:"physique", items:[
+      {s:"Un objet de 3 kg tombe d'une hauteur de 5 m. Calculer son énergie potentielle (g=9,8 N/kg).", sol:"Ep = m×g×h = 3×9,8×5 = 147 J"},
+      {s:"On dilue 0,1 mol dans 250 mL. Calculer la concentration.", sol:"C = n/V = 0,1/0,25 = 0,4 mol/L"}
+    ]}
+  ]
+},
+dimanche: {
+  label:"Dimanche", theme:"Test final et premier aperçu de la Terminale",
+  resume:["Terminale = convexité, logarithme, primitives, intégrales, géométrie dans l'espace.","Le carnet d'erreurs note : l'erreur, sa cause, le réflexe à prendre.","Objectif du jour : ne plus être surpris par le vocabulaire, pas tout maîtriser."],
+  topics:[
+    {cls:"maths", title:"Aperçu Terminale — Maths", body:
+      `<p>Les mots à ne plus découvrir en cours : limites, continuité, dérivation approfondie, convexité, logarithme, primitives, intégrales, équations différentielles, probabilités, géométrie dans l'espace.</p>` +
+      `<p class="note">Objectif dimanche : juste ne plus être surpris par ces mots, pas les maîtriser.</p>`},
+    {cls:"physique", title:"Aperçu Terminale — Physique-Chimie", body:
+      `<p>À venir : mouvement, interactions, mécanique, énergie, phénomènes ondulatoires, électricité, transformations chimiques, cinétique chimique, acide-base, oxydoréduction.</p>`},
+    {cls:"methode", title:"Ton carnet de survie", body:
+      `<p>Crée un document « TERMINALE — MES ERREURS ». Pour chaque erreur, note :</p>` +
+      `<ul><li><strong>Erreur :</strong> ce que tu as fait.</li><li><strong>Pourquoi :</strong> la cause précise.</li><li><strong>Réflexe à prendre :</strong> comment l'éviter la prochaine fois.</li></ul>`}
+  ],
+  questions:[
+    {q:"En Terminale, l'étude d'une fonction s'enrichit avec la notion de :", opts:["Convexité","Facteur commun","Multiplication","Ordre de grandeur"], correct:0, exp:"La convexité est une notion nouvelle de Terminale."},
+    {q:"Le logarithme népérien est la fonction réciproque de :", opts:["La racine carrée","L'exponentielle","La dérivée","Le carré"], correct:1, exp:"ln est la réciproque de la fonction exponentielle."},
+    {q:"En physique-chimie de Terminale, on approfondit notamment :", opts:["L'oxydoréduction","Les tables de multiplication","La grammaire","Le solfège"], correct:0, exp:"L'oxydoréduction est un chapitre clé de Terminale."},
+    {q:"Une primitive de f est une fonction F telle que :", opts:["F(x) = f(x)","F'(x) = f(x)","F(x) = f'(x)","F × f = 1"], correct:1, exp:"F est une primitive de f si F' = f."},
+    {q:"L'objectif du dimanche après-midi est de :", opts:["Tout maîtriser sur les nouveaux chapitres","Ne plus être surpris par les mots du programme","Ne rien faire","Refaire tous les DS"], correct:1, exp:"On découvre le vocabulaire, sans chercher à maîtriser."},
+    {q:"Dans le carnet d'erreurs, on note :", opts:["Uniquement la bonne réponse","Erreur, pourquoi, réflexe à prendre","La date et rien d'autre","Le nom du professeur"], correct:1, exp:"Ces trois éléments rendent le carnet utile pour progresser."}
+  ],
+  problems:[
+    {title:"Test final rapide", cls:"maths", items:[
+      {s:"Factoriser : x² − 25", sol:"(x−5)(x+5)"},
+      {s:"Résoudre : 2x + 3 = 11", sol:"x = 4"},
+      {s:"Dériver : f(x) = 5x² − 3x", sol:"f'(x) = 10x − 3"}
+    ]},
+    {title:"Test final rapide — physique", cls:"physique", items:[
+      {s:"Convertir 500 g en kg.", sol:"0,5 kg"},
+      {s:"Calculer P = UI pour U=12V, I=2A.", sol:"P = 24 W"}
+    ]}
+  ]
+}
+};
+const dayOrder = ["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"];
+const dayEmoji = {lundi:"🧮", mardi:"📈", mercredi:"⚡", jeudi:"🔢", vendredi:"🎲", samedi:"📝", dimanche:"🎓"};
+
+/* =========================================================================
+   FORMULAIRE (compilation de toutes les formules de la semaine)
+   ========================================================================= */
+const FORMULAIRE = [
+ {cat:"maths", name:"Produit / quotient de puissances", formula:"aⁿ × aᵐ = aⁿ⁺ᵐ\naⁿ ÷ aᵐ = aⁿ⁻ᵐ\n(aⁿ)ᵐ = aⁿˣᵐ", note:"Lundi — calcul littéral."},
+ {cat:"maths", name:"Puissance négative et nulle", formula:"a⁻ⁿ = 1 / aⁿ\na⁰ = 1", note:"Lundi — calcul littéral."},
+ {cat:"maths", name:"Racines carrées", formula:"√(a×b) = √a × √b\n√(a/b) = √a / √b\n(√a)² = a", note:"Lundi — calcul littéral."},
+ {cat:"maths", name:"Identités remarquables", formula:"(a+b)² = a² + 2ab + b²\n(a−b)² = a² − 2ab + b²\n(a+b)(a−b) = a² − b²", note:"Lundi — calcul littéral."},
+ {cat:"maths", name:"Discriminant Δ", formula:"Δ = b² − 4ac\nΔ>0 → x=(−b±√Δ)/2a\nΔ=0 → x=−b/2a\nΔ<0 → pas de solution réelle", note:"Lundi — équations du 2nd degré."},
+ {cat:"maths", name:"Dérivées usuelles", formula:"(xⁿ)' = n·xⁿ⁻¹\n(ax+b)' = a\n(u+v)' = u' + v'", note:"Mardi — dérivation."},
+ {cat:"maths", name:"Tangente en un point", formula:"y = f'(a)(x − a) + f(a)", note:"Mardi — dérivation."},
+ {cat:"maths", name:"Fonction exponentielle", formula:"e⁰ = 1\ne^(a+b) = eᵃ × eᵇ\ne⁻ᵃ = 1 / eᵃ\n(eˣ)' = eˣ", note:"Mercredi — exponentielle."},
+ {cat:"maths", name:"Suite arithmétique", formula:"uₙ = u₀ + n × r", note:"Jeudi — suites."},
+ {cat:"maths", name:"Suite géométrique", formula:"uₙ = u₀ × qⁿ", note:"Jeudi — suites."},
+ {cat:"maths", name:"Raisonnement par récurrence", formula:"1. Initialisation\n2. Hérédité (rang n → rang n+1)\n3. Conclusion", note:"Jeudi — suites."},
+ {cat:"maths", name:"Probabilité conditionnelle", formula:"P_A(B) = P(A∩B) / P(A)", note:"Vendredi — probabilités."},
+ {cat:"maths", name:"Événements indépendants", formula:"P(A∩B) = P(A) × P(B)", note:"Vendredi — probabilités."},
+ {cat:"maths", name:"Événement contraire", formula:"P(A) + P(Ā) = 1", note:"Vendredi — probabilités."},
+ {cat:"maths", name:"Loi binomiale", formula:"X ~ B(n,p)\nP(X=k) = C(n,k) × pᵏ × (1−p)ⁿ⁻ᵏ", note:"Vendredi — probabilités."},
+ {cat:"physique", name:"Conversions courantes", formula:"1 km = 1000 m   1 h = 3600 s\n1 kg = 1000 g   1 L = 1000 mL\n1 A = 1000 mA   1 kW = 1000 W\n1 kWh = 3 600 000 J\nkm/h → m/s : ÷ 3,6", note:"Lundi — unités."},
+ {cat:"physique", name:"Vitesse", formula:"v = d / t", note:"Lundi / Mardi — mécanique."},
+ {cat:"physique", name:"Accélération", formula:"a = Δv / Δt", note:"Mardi — mécanique."},
+ {cat:"physique", name:"Deuxième loi de Newton", formula:"ΣF = m × a", note:"Mardi — mécanique. Poids : P = mg."},
+ {cat:"physique", name:"Loi d'Ohm", formula:"U = R × I", note:"Lundi / Jeudi — électricité."},
+ {cat:"physique", name:"Puissance électrique", formula:"P = U × I", note:"Jeudi — électricité."},
+ {cat:"physique", name:"Énergie électrique", formula:"E = P × t", note:"Jeudi — électricité."},
+ {cat:"physique", name:"Énergie cinétique", formula:"Ec = ½ × m × v²", note:"Mercredi — énergie."},
+ {cat:"physique", name:"Énergie potentielle de pesanteur", formula:"Ep = m × g × h", note:"Mercredi — énergie."},
+ {cat:"physique", name:"Énergie mécanique", formula:"Em = Ec + Ep", note:"Mercredi — énergie."},
+ {cat:"physique", name:"Rendement", formula:"η = E utile / E reçue", note:"Mercredi — toujours entre 0 et 1."},
+ {cat:"chimie", name:"Quantité de matière", formula:"n = m / M", note:"Vendredi — chimie des solutions."},
+ {cat:"chimie", name:"Concentration molaire", formula:"C = n / V", note:"Vendredi — chimie des solutions."},
+ {cat:"chimie", name:"Réactif limitant", formula:"S'épuise en premier → fixe l'avancement maximal", note:"Vendredi — tableau d'avancement."}
+];
+
+/* =========================================================================
+   FICHES DE TERMINALE — chapitres capitaux : notions, vocabulaire,
+   formules, méthode/exemple, piège fréquent.
+   ========================================================================= */
+const TERMINALE = {
+maths:[
+ { id:"suites", icon:"📉", title:"Suites numériques : limites et convergence",
+   notions:[
+     "Une suite peut être convergente (elle admet une limite finie) ou divergente (limite infinie, ou pas de limite du tout).",
+     "Une suite est majorée/minorée/bornée si elle est encadrée par une constante.",
+     "Théorème de convergence monotone : toute suite croissante et majorée converge.",
+     "Théorème de comparaison (dit « des gendarmes ») : encadrer une suite par deux suites de même limite.",
+     "Limite de qⁿ selon la valeur de q (raison d'une suite géométrique).",
+     "Une suite arithmético-géométrique (uₙ₊₁ = a·uₙ + b) se ramène à une suite géométrique auxiliaire."
+   ],
+   vocab:[
+     {t:"Convergente", d:"Suite qui admet une limite finie quand n tend vers +∞."},
+     {t:"Divergente", d:"Suite qui n'admet pas de limite finie (limite infinie ou absence de limite)."},
+     {t:"Majorée / minorée / bornée", d:"Encadrée par une constante au-dessus / en dessous / des deux côtés."},
+     {t:"Monotone", d:"Toujours croissante, ou toujours décroissante."},
+     {t:"Théorème des gendarmes", d:"Si vₙ ≤ uₙ ≤ wₙ et vₙ, wₙ → l, alors uₙ → l."},
+     {t:"Suite arithmético-géométrique", d:"Suite définie par uₙ₊₁ = a·uₙ + b, avec a≠1."}
+   ],
+   formules:[
+     {name:"Limite de qⁿ", f:"q>1 → +∞\nq=1 → 1\n−1<q<1 → 0\nq≤−1 → pas de limite"},
+     {name:"Suite arithmético-géométrique", f:"uₙ₊₁ = a·uₙ + b\nPoint fixe : ℓ = a·ℓ + b\nvₙ = uₙ − ℓ est géométrique de raison a"}
+   ],
+   exemple:{q:"Étudier la convergence de uₙ₊₁ = 0,5·uₙ + 3, u₀ = 10.",
+     a:"Point fixe : ℓ = 0,5ℓ + 3 → ℓ = 6.\nOn pose vₙ = uₙ − 6, alors vₙ₊₁ = 0,5·vₙ : vₙ est géométrique de raison 0,5, donc vₙ → 0.\nDonc uₙ = vₙ + 6 → 6."},
+   piege:"Une suite « non majorée » ne diverge pas forcément vers +∞ : il faut aussi la monotonie (théorème de convergence monotone) pour conclure."
+ },
+ { id:"limites", icon:"➗", title:"Limites de fonctions, continuité, TVI",
+   notions:[
+     "Une fonction peut avoir une limite finie ou infinie en un point ou en ±∞.",
+     "Asymptotes horizontales, verticales ou obliques traduisent un comportement limite.",
+     "Formes indéterminées : ∞−∞, 0×∞, ∞/∞, 0/0 — il faut toujours les lever avant de conclure.",
+     "Continuité en un point : la limite existe et est égale à la valeur de la fonction en ce point.",
+     "Théorème des valeurs intermédiaires (TVI) : si f est continue sur [a;b], elle prend toute valeur entre f(a) et f(b).",
+     "Corollaire du TVI : si f est en plus strictement monotone, l'équation f(x)=k a une unique solution."
+   ],
+   vocab:[
+     {t:"Asymptote", d:"Droite dont la courbe se rapproche indéfiniment sans forcément la toucher."},
+     {t:"Forme indéterminée", d:"Écriture (∞−∞, 0×∞…) où la limite n'est pas donnée directement, à retravailler."},
+     {t:"Continuité", d:"Absence de « saut » : la courbe peut se tracer sans lever le crayon."},
+     {t:"TVI", d:"Théorème des valeurs intermédiaires : existence d'une solution à f(x)=k sur un intervalle."},
+     {t:"Bijection", d:"Fonction strictement monotone : à chaque valeur correspond un unique antécédent."}
+   ],
+   formules:[
+     {name:"Formes indéterminées classiques", f:"∞ − ∞      0 × ∞\n∞ / ∞      0 / 0"},
+     {name:"Méthode pour lever une FI", f:"Factoriser par le terme dominant (plus haut degré, ou terme qui domine à l'infini)."}
+   ],
+   exemple:{q:"Déterminer lim (x→+∞) de f(x) = x² − x.", a:"Forme ∞−∞. On factorise : f(x) = x²(1 − 1/x). Quand x→+∞, 1/x→0, donc (1−1/x)→1, et x²→+∞. Par produit : f(x) → +∞."},
+   piege:"Le TVI donne l'existence d'une solution, pas son unicité : il faut ajouter la stricte monotonie (corollaire) pour garantir qu'il n'y en a qu'une."
+ },
+ { id:"derivation-convexite", icon:"📐", title:"Dérivation et convexité",
+   notions:[
+     "Dérivée d'une fonction composée : (u∘v)'(x) = v'(x) × u'(v(x)).",
+     "La dérivée seconde f'' renseigne sur la convexité de f.",
+     "f convexe sur I ⇔ f'' ≥ 0 sur I : la courbe est au-dessus de ses tangentes.",
+     "f concave sur I ⇔ f'' ≤ 0 sur I : la courbe est en dessous de ses tangentes.",
+     "Un point d'inflexion est un point où f'' s'annule en changeant de signe (la courbe traverse sa tangente)."
+   ],
+   vocab:[
+     {t:"Convexe", d:"Courbe qui se situe au-dessus de toutes ses tangentes."},
+     {t:"Concave", d:"Courbe qui se situe en dessous de toutes ses tangentes."},
+     {t:"Point d'inflexion", d:"Point où la courbe change de convexité (traverse sa tangente)."},
+     {t:"Dérivée seconde", d:"Dérivée de la dérivée, notée f''."}
+   ],
+   formules:[
+     {name:"Dérivée d'une composée", f:"(u∘v)'(x) = v'(x) × u'(v(x))"},
+     {name:"Convexité via f''", f:"f''>0 sur I → f convexe sur I\nf''<0 sur I → f concave sur I\nf'' s'annule en changeant de signe → point d'inflexion"}
+   ],
+   exemple:{q:"f(x) = x³. Étudier sa convexité.", a:"f'(x) = 3x², f''(x) = 6x.\nf''(x) < 0 pour x<0 (concave), f''(x) > 0 pour x>0 (convexe).\nf'' s'annule en changeant de signe en x=0 : point d'inflexion en (0;0)."},
+   piege:"f'(a)=0 ne signifie pas toujours qu'il y a un extremum : sans changement de signe de f' autour de a, il peut s'agir d'un point d'inflexion à tangente horizontale."
+ },
+ { id:"exponentielle", icon:"📈", title:"Fonction exponentielle (approfondie)",
+   notions:[
+     "La fonction exponentielle est l'unique fonction f telle que f' = f et f(0) = 1.",
+     "Elle est strictement positive et strictement croissante sur ℝ.",
+     "Croissance comparée : l'exponentielle « l'emporte » toujours sur les puissances de x, à l'infini.",
+     "Utile pour résoudre des équations et inéquations, et pour l'étude de fonctions."
+   ],
+   vocab:[
+     {t:"Croissance comparée", d:"Comparaison des vitesses de croissance de deux fonctions à l'infini (ici exp contre puissances)."}
+   ],
+   formules:[
+     {name:"Limites de croissance comparée", f:"lim(x→+∞) eˣ/xⁿ = +∞\nlim(x→−∞) xⁿ·eˣ = 0"}
+   ],
+   exemple:{q:"Déterminer lim(x→+∞) de x·e⁻ˣ.", a:"Forme ∞×0. On écrit x·e⁻ˣ = x/eˣ. Par croissance comparée, eˣ l'emporte sur x, donc x/eˣ → 0."},
+   piege:"Ne pas croire que eˣ finit par ressembler à xⁿ pour n très grand : quel que soit n fixé, eˣ dépasse toujours xⁿ à partir d'un certain rang."
+ },
+ { id:"logarithme", icon:"🔢", title:"Fonction logarithme népérien",
+   notions:[
+     "ln est la fonction réciproque de l'exponentielle : ln(eˣ) = x et e^(ln x) = x pour x>0.",
+     "ln est définie uniquement pour x > 0, strictement croissante.",
+     "Elle transforme les produits en sommes : c'est son intérêt principal en calcul.",
+     "Croissance comparée : ln(x) est toujours dominé par les puissances de x à l'infini."
+   ],
+   vocab:[
+     {t:"Réciproque", d:"Fonction qui « annule » l'effet d'une autre : ln annule exp et inversement."},
+     {t:"Logarithme népérien", d:"Fonction notée ln, réciproque de la fonction exponentielle."}
+   ],
+   formules:[
+     {name:"Propriétés algébriques", f:"ln(ab) = ln a + ln b\nln(a/b) = ln a − ln b\nln(aⁿ) = n·ln a"},
+     {name:"Dérivée", f:"(ln x)' = 1/x\n(ln u)' = u'/u"}
+   ],
+   exemple:{q:"Résoudre ln(x − 1) = 2.", a:"Domaine : x−1>0, soit x>1.\nx − 1 = e² → x = 1 + e² ≈ 8,39, qui vérifie bien x>1."},
+   piege:"Toujours poser le domaine de définition (l'argument du ln doit être strictement positif) AVANT de résoudre une équation ou une inéquation avec ln."
+ },
+ { id:"primitives-integrales", icon:"∫", title:"Primitives, équations différentielles et calcul intégral",
+   notions:[
+     "F est une primitive de f si F' = f. Il en existe une infinité, qui diffèrent d'une constante.",
+     "Une équation différentielle relie une fonction à sa (ou ses) dérivée(s) ; y'=ay a pour solutions y=Ce^(ax).",
+     "L'intégrale ∫ₐᵇ f(x)dx correspond à l'aire algébrique sous la courbe entre a et b.",
+     "Lien primitive/intégrale : ∫ₐᵇ f(x)dx = F(b) − F(a), où F est une primitive de f.",
+     "La valeur moyenne d'une fonction sur [a;b] se calcule à partir de son intégrale."
+   ],
+   vocab:[
+     {t:"Primitive", d:"Fonction F telle que F' = f."},
+     {t:"Équation différentielle", d:"Équation où l'inconnue est une fonction, reliée à sa dérivée."},
+     {t:"Intégrale", d:"Aire algébrique sous la courbe d'une fonction entre deux bornes."},
+     {t:"Valeur moyenne", d:"Moyenne des valeurs prises par une fonction sur un intervalle."}
+   ],
+   formules:[
+     {name:"Primitives usuelles", f:"xⁿ → xⁿ⁺¹/(n+1)\n1/x → ln|x|\neˣ → eˣ"},
+     {name:"Intégrale via primitive", f:"∫ₐᵇ f(x)dx = F(b) − F(a)"},
+     {name:"Valeur moyenne", f:"m = 1/(b−a) × ∫ₐᵇ f(x)dx"},
+     {name:"Équation y' = ay + b (a≠0)", f:"y = C·e^(ax) − b/a"}
+   ],
+   exemple:{q:"Résoudre y' = 2y, avec y(0) = 5.", a:"Solutions générales : y = C·e^(2x).\nCondition initiale : y(0)=C=5.\nDonc y = 5·e^(2x)."},
+   piege:"Ne pas oublier la constante C (ou +k) quand on donne « la » primitive générale d'une fonction : il y en a une infinité, pas une seule."
+ },
+ { id:"probabilites", icon:"🎲", title:"Probabilités : conditionnement, variables aléatoires, loi binomiale",
+   notions:[
+     "La probabilité conditionnelle P_A(B) mesure la probabilité de B sachant que A est réalisé.",
+     "Deux événements sont indépendants si la réalisation de l'un ne change rien à la probabilité de l'autre.",
+     "Une variable aléatoire associe une valeur numérique à chaque issue d'une expérience aléatoire.",
+     "La loi binomiale B(n,p) modélise la répétition de n épreuves de Bernoulli identiques et indépendantes.",
+     "L'échantillonnage étudie la fluctuation des résultats observés sur un échantillon ; l'estimation cherche à retrouver p à partir d'un échantillon."
+   ],
+   vocab:[
+     {t:"Épreuve de Bernoulli", d:"Expérience à deux issues (succès/échec) avec une probabilité p de succès."},
+     {t:"Loi binomiale", d:"Loi du nombre de succès sur n répétitions indépendantes d'une épreuve de Bernoulli."},
+     {t:"Espérance", d:"Valeur moyenne théorique d'une variable aléatoire, notée E(X)."},
+     {t:"Variance / écart-type", d:"Mesures de la dispersion d'une variable aléatoire autour de son espérance."},
+     {t:"Intervalle de fluctuation", d:"Intervalle dans lequel une fréquence a de fortes chances de tomber, p étant connu."},
+     {t:"Intervalle de confiance", d:"Intervalle estimé pour p, à partir d'une fréquence observée f sur un échantillon."}
+   ],
+   formules:[
+     {name:"Loi binomiale B(n,p)", f:"E(X) = n×p\nV(X) = n×p×(1−p)\nσ(X) = √(n×p×(1−p))"},
+     {name:"Intervalle de fluctuation (asymptotique, 95%)", f:"[ p − 1,96√(p(1−p)/n) ; p + 1,96√(p(1−p)/n) ]"},
+     {name:"Intervalle de confiance (programme Terminale)", f:"[ f − 1/√n ; f + 1/√n ]"}
+   ],
+   exemple:{q:"X ~ B(100 ; 0,3). Calculer E(X) et σ(X).", a:"E(X) = 100×0,3 = 30.\nσ(X) = √(100×0,3×0,7) = √21 ≈ 4,58."},
+   piege:"Ne pas confondre intervalle de fluctuation (on connaît p, on prévoit où tombera f) et intervalle de confiance (on observe f, on estime où se trouve p)."
+ },
+ { id:"geometrie-espace", icon:"📦", title:"Géométrie dans l'espace : vecteurs, droites, plans",
+   notions:[
+     "Un vecteur de l'espace se manipule comme dans le plan, avec une coordonnée supplémentaire.",
+     "Une droite peut être définie par une représentation paramétrique, un plan par une équation cartésienne.",
+     "Le produit scalaire dans l'espace permet de démontrer orthogonalité et de calculer des distances.",
+     "Un vecteur normal à un plan est orthogonal à tous les vecteurs de ce plan.",
+     "La distance d'un point à un plan se calcule directement à partir de l'équation du plan."
+   ],
+   vocab:[
+     {t:"Vecteur normal", d:"Vecteur orthogonal à un plan, utilisé dans son équation cartésienne."},
+     {t:"Représentation paramétrique", d:"Description d'une droite (ou d'un plan) à l'aide d'un paramètre réel."},
+     {t:"Équation cartésienne", d:"Équation de la forme ax+by+cz+d=0 caractérisant un plan."},
+     {t:"Coplanaires", d:"Points ou vecteurs situés dans un même plan."},
+     {t:"Orthogonal", d:"Perpendiculaire ; produit scalaire nul."}
+   ],
+   formules:[
+     {name:"Produit scalaire", f:"u·v = x×x' + y×y' + z×z'"},
+     {name:"Équation cartésienne d'un plan", f:"ax + by + cz + d = 0\nvecteur normal : (a ; b ; c)"},
+     {name:"Distance point-plan", f:"d(M, plan) = |a·x₀+b·y₀+c·z₀+d| / √(a²+b²+c²)"}
+   ],
+   exemple:{q:"Écrire l'équation du plan passant par A(1;0;2) de vecteur normal n(2;−1;3).", a:"Équation : 2(x−1) − 1(y−0) + 3(z−2) = 0\n→ 2x − y + 3z − 8 = 0."},
+   piege:"Pour prouver qu'une droite est orthogonale à un plan, il faut que son vecteur directeur soit colinéaire au vecteur normal du plan — pas seulement orthogonal à un vecteur quelconque du plan."
+ }
+],
+physique:[
+ { id:"mecanique", icon:"🚀", title:"Mécanique : forces et mouvement",
+   notions:[
+     "Le principe d'inertie : sans force extérieure (ou forces qui se compensent), un objet garde une trajectoire rectiligne à vitesse constante.",
+     "La deuxième loi de Newton relie la somme vectorielle des forces à l'accélération : ΣF = m·a.",
+     "Dans un champ de pesanteur uniforme (chute libre, projectile), le mouvement se décompose en horizontal (uniforme) et vertical (uniformément accéléré).",
+     "Le choix du référentiel d'étude est indispensable avant toute analyse de mouvement."
+   ],
+   vocab:[
+     {t:"Référentiel", d:"Solide de référence par rapport auquel on décrit un mouvement."},
+     {t:"Principe d'inertie", d:"Sans force résultante, un objet reste au repos ou en mouvement rectiligne uniforme."},
+     {t:"Vecteur vitesse", d:"Grandeur vectorielle décrivant la rapidité et la direction du mouvement."},
+     {t:"Vecteur accélération", d:"Grandeur vectorielle décrivant la variation du vecteur vitesse au cours du temps."}
+   ],
+   formules:[
+     {name:"Deuxième loi de Newton", f:"ΣF = m × a   (relation vectorielle)"},
+     {name:"Portée d'un projectile (sans frottement)", f:"portée = v₀² × sin(2θ) / g"}
+   ],
+   exemple:{q:"Un objet est lancé horizontalement. Que peut-on dire de son mouvement horizontal et vertical ?", a:"Horizontalement : aucune force (frottements négligés) → mouvement uniforme, vitesse constante.\nVerticalement : le poids agit seul → mouvement uniformément accéléré (chute libre)."},
+   piege:"Les mouvements horizontal et vertical d'un projectile se traitent indépendamment : ne pas mélanger les deux équations."
+ },
+ { id:"energie-physique", icon:"🔋", title:"Énergie : travail, puissance, conservation",
+   notions:[
+     "Le travail d'une force mesure l'énergie qu'elle transfère lors d'un déplacement.",
+     "Le théorème de l'énergie cinétique relie la variation d'énergie cinétique à la somme des travaux des forces.",
+     "En l'absence de frottement, l'énergie mécanique (Ec + Ep) se conserve.",
+     "En présence de frottements, l'énergie mécanique diminue : elle se dissipe (chaleur, son…)."
+   ],
+   vocab:[
+     {t:"Travail d'une force", d:"Transfert d'énergie associé au déplacement d'un point sous l'effet d'une force."},
+     {t:"Théorème de l'énergie cinétique", d:"ΔEc = somme des travaux des forces appliquées."},
+     {t:"Force conservative", d:"Force dont le travail ne dépend pas du chemin suivi (ex : le poids)."},
+     {t:"Force non conservative", d:"Force dont le travail dissipe de l'énergie (ex : frottements)."}
+   ],
+   formules:[
+     {name:"Travail d'une force constante", f:"W(F) = F × d × cos(θ)"},
+     {name:"Théorème de l'énergie cinétique", f:"ΔEc = Ec(fin) − Ec(début) = ΣW(forces)"},
+     {name:"Conservation de l'énergie mécanique", f:"Sans frottement : Em = Ec + Ep = constante"}
+   ],
+   exemple:{q:"Un objet glisse sans frottement d'une hauteur h, vitesse initiale nulle. Vitesse en bas ?", a:"Conservation : Ep(haut) = Ec(bas) → mgh = ½mv² → v = √(2gh)."},
+   piege:"En présence de frottements, Em n'est plus constante : il faut utiliser le théorème de l'énergie cinétique (ou mécanique généralisé) en tenant compte du travail des frottements."
+ },
+ { id:"ondes", icon:"〰️", title:"Ondes mécaniques et lumineuses",
+   notions:[
+     "Une onde progressive transporte de l'énergie sans transport de matière.",
+     "La célérité (vitesse de propagation) dépend du milieu traversé.",
+     "λ = c × T = c / f relie longueur d'onde, célérité, période et fréquence.",
+     "La diffraction devient sensible quand la taille de l'ouverture est proche de la longueur d'onde.",
+     "Les interférences résultent de la superposition de deux ondes cohérentes, constructives ou destructives selon la différence de marche.",
+     "L'effet Doppler modifie la fréquence perçue d'une onde émise par une source en mouvement."
+   ],
+   vocab:[
+     {t:"Célérité", d:"Vitesse de propagation d'une onde dans un milieu donné."},
+     {t:"Longueur d'onde", d:"Distance parcourue par l'onde pendant une période, notée λ."},
+     {t:"Diffraction", d:"Éparpillement d'une onde en franchissant une ouverture ou un obstacle de petite taille."},
+     {t:"Interférence constructive / destructive", d:"Superposition qui amplifie / annule l'amplitude selon la différence de marche."},
+     {t:"Effet Doppler", d:"Variation de fréquence perçue liée au mouvement relatif de la source et de l'observateur."}
+   ],
+   formules:[
+     {name:"Relation fondamentale des ondes", f:"λ = c × T = c / f"},
+     {name:"Condition d'interférence", f:"δ = k×λ → constructive\nδ = (k+½)×λ → destructive"}
+   ],
+   exemple:{q:"Un son de fréquence 440 Hz se propage dans l'air à c≈340 m/s. Calculer λ.", a:"λ = c/f = 340/440 ≈ 0,77 m."},
+   piege:"La fréquence d'une onde ne change pas en changeant de milieu ; seules la célérité et donc la longueur d'onde varient."
+ },
+ { id:"cinetique-radioactivite", icon:"⏳", title:"Temps et évolution : cinétique chimique et radioactivité",
+   notions:[
+     "La vitesse d'une réaction chimique dépend de facteurs cinétiques : température, concentration, catalyseur.",
+     "Le temps de demi-réaction t½ est le temps nécessaire pour que la moitié du réactif limitant soit consommée.",
+     "La décroissance radioactive suit une loi exponentielle décroissante caractérisée par une constante λ.",
+     "Le temps de demi-vie t½ est le temps au bout duquel la moitié des noyaux initiaux a disparu — il est indépendant de la quantité initiale."
+   ],
+   vocab:[
+     {t:"Catalyseur", d:"Espèce qui accélère une réaction sans être consommée."},
+     {t:"Temps de demi-réaction", d:"Durée pour que la moitié du réactif limitant soit consommée."},
+     {t:"Radioactivité", d:"Transformation spontanée d'un noyau instable avec émission de rayonnement."},
+     {t:"Demi-vie", d:"Durée au bout de laquelle la moitié des noyaux radioactifs initiaux ont disparu."},
+     {t:"Activité", d:"Nombre de désintégrations par seconde d'un échantillon radioactif."}
+   ],
+   formules:[
+     {name:"Décroissance radioactive", f:"N(t) = N₀ × e^(−λt)"},
+     {name:"Demi-vie", f:"t½ = ln(2) / λ"},
+     {name:"Activité", f:"A = λ × N"}
+   ],
+   exemple:{q:"Un échantillon a une demi-vie de 5 ans. Que reste-t-il après 15 ans ?", a:"15 ans = 3 demi-vies. N = N₀ / 2³ = N₀ / 8, soit 12,5 % de la quantité initiale."},
+   piege:"Le temps de demi-vie ne dépend pas de la quantité initiale de matière : c'est une propriété caractéristique de toute décroissance exponentielle."
+ },
+ { id:"transformations-chimiques", icon:"⚗️", title:"Transformations chimiques : avancement, acide-base, oxydoréduction",
+   notions:[
+     "Le tableau d'avancement suit l'évolution des quantités de matière au cours d'une réaction.",
+     "Le réactif limitant est celui qui s'épuise en premier ; il fixe l'avancement maximal.",
+     "Le pH mesure l'acidité d'une solution à partir de la concentration en ions oxonium H₃O⁺.",
+     "Un couple acide/base échange un proton H⁺ (H₃O⁺) ; un couple oxydant/réducteur échange des électrons.",
+     "Dans une pile électrochimique, une réaction d'oxydoréduction produit un courant électrique."
+   ],
+   vocab:[
+     {t:"Avancement", d:"Grandeur qui mesure la progression d'une réaction chimique."},
+     {t:"Réactif limitant", d:"Réactif qui s'épuise en premier, limitant la quantité de produit formé."},
+     {t:"pH", d:"Grandeur logarithmique mesurant l'acidité d'une solution."},
+     {t:"Couple acide/base", d:"Deux espèces liées par l'échange d'un proton H⁺."},
+     {t:"Oxydant / réducteur", d:"Espèce qui capte des électrons / espèce qui en cède, lors d'une oxydoréduction."},
+     {t:"Pile", d:"Dispositif qui convertit une réaction d'oxydoréduction en énergie électrique."}
+   ],
+   formules:[
+     {name:"pH d'une solution", f:"pH = −log[H₃O⁺]"},
+     {name:"Produit ionique de l'eau (25°C)", f:"Ke = 10⁻¹⁴ → pH + pOH = 14"},
+     {name:"Demi-équation redox (exemple)", f:"Fe³⁺ + e⁻ = Fe²⁺"}
+   ],
+   exemple:{q:"Une solution a [H₃O⁺] = 10⁻³ mol/L. Calculer son pH.", a:"pH = −log(10⁻³) = 3. C'est une solution acide."},
+   piege:"Dans une pile, les électrons circulent dans le circuit extérieur du pôle négatif (oxydation) vers le pôle positif (réduction) — sens opposé au sens conventionnel du courant."
+ },
+ { id:"electricite-rc", icon:"🔌", title:"Électricité : dipôle RC, condensateur",
+   notions:[
+     "Un condensateur emmagasine de l'énergie électrique en se chargeant, la restitue en se déchargeant.",
+     "Associé à une résistance (dipôle RC), il se charge et se décharge progressivement, pas instantanément.",
+     "La constante de temps τ = R×C caractérise la rapidité de charge/décharge.",
+     "Après environ 5τ, on considère le régime permanent atteint (charge ou décharge quasi totale)."
+   ],
+   vocab:[
+     {t:"Condensateur", d:"Composant qui stocke de l'énergie sous forme de charges électriques séparées."},
+     {t:"Constante de temps", d:"Durée caractéristique τ = R×C d'un dipôle RC."},
+     {t:"Régime transitoire", d:"Phase où la tension évolue, juste après un changement (charge/décharge)."},
+     {t:"Régime permanent", d:"État stabilisé atteint après un temps suffisant (environ 5τ)."}
+   ],
+   formules:[
+     {name:"Constante de temps", f:"τ = R × C"},
+     {name:"Charge du condensateur", f:"u(t) = E × (1 − e^(−t/τ))"},
+     {name:"Décharge du condensateur", f:"u(t) = E × e^(−t/τ)"},
+     {name:"Énergie stockée", f:"E = ½ × C × u²"}
+   ],
+   exemple:{q:"R=1000 Ω, C=470 µF. Calculer τ.", a:"τ = R×C = 1000 × 470×10⁻⁶ = 0,47 s."},
+   piege:"La constante de temps τ ne dépend que de R et C : elle ne change pas si on modifie la tension E appliquée au circuit."
+ }
+]
+};
+
+/* Construction du lexique global (vocabulaire) à partir des fiches de Terminale,
+   utilisé dans l'onglet Vocabulaire de la Référence. */
+const LEXIQUE = [];
+["maths","physique"].forEach(subject=>{
+  TERMINALE[subject].forEach(ch=>{
+    ch.vocab.forEach(v=>{
+      LEXIQUE.push({term:v.t, def:v.d, cat:subject, chapter:ch.title});
+    });
+  });
+});
+
+/* =========================================================================
+   ÉTAT & STOCKAGE
+   ========================================================================= */
+const STORE_KEY = "carnet_terminale_v1";
+function loadState(){
+  try{ const raw = localStorage.getItem(STORE_KEY); if(raw) return JSON.parse(raw); }catch(e){}
+  return { quizScores:{}, quizDone:{}, mistakes:[] };
+}
+function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+let state = loadState();
+
+function daysDoneCount(){ return dayOrder.filter(d=>state.quizDone[d]).length; }
+function avgScoreAll(){
+  const vals = dayOrder.filter(d=>state.quizDone[d]).map(d=>state.quizScores[d]);
+  if(!vals.length) return null;
+  return Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+}
+function dayStatus(d){
+  if(!state.quizDone[d]) return "todo";
+  return state.quizScores[d]>=70 ? "done" : "progress";
+}
+function badgeForScore(pct){
+  if(pct>=90) return {label:"Excellent", emoji:"🏆"};
+  if(pct>=80) return {label:"Très bon", emoji:"🥇"};
+  if(pct>=60) return {label:"Bon", emoji:"👍"};
+  if(pct>=50) return {label:"Correct", emoji:"🙂"};
+  if(pct>=40) return {label:"Fragile", emoji:"🌱"};
+  return {label:"Bases à reprendre", emoji:"📖"};
+}
+
+/* =========================================================================
+   NAVIGATION
+   ========================================================================= */
+let currentDay = "lundi";
+
+function showView(id){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-"+id).classList.add("active");
+  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active", b.dataset.nav===id));
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(id==="formulaire"){ renderFormulaire(); renderLexique(); }
+  if(id==="mistakes") renderMistakes();
+  if(id==="terminale") renderTerminaleList();
+}
+function goHome(){ renderHome(); showView("home"); }
+
+/* =========================================================================
+   RENDU : ACCUEIL
+   ========================================================================= */
+function renderHome(){
+  const done = daysDoneCount();
+  document.getElementById("home-days-done").textContent = done+"/7";
+  const circumference = 2*Math.PI*19;
+  const pct = done/7;
+  document.getElementById("home-ring-fill").setAttribute("stroke-dasharray", (circumference*pct)+" "+circumference);
+  const avg = avgScoreAll();
+  document.getElementById("home-avg").textContent = avg===null ? "—" : avg+"%";
+  document.getElementById("home-mistakes-num").textContent = state.mistakes.length;
+  document.getElementById("mistake-quick-label").textContent = state.mistakes.length>0 ? state.mistakes.length+" à revoir" : "Mes erreurs";
+
+  // week strip
+  const strip = document.getElementById("week-strip");
+  strip.innerHTML = dayOrder.map(d=>{
+    const st = dayStatus(d);
+    const icon = st==="todo" ? "▶️" : (st==="progress" ? "🟡" : "✅");
+    const score = state.quizDone[d] ? state.quizScores[d]+"%" : "—";
+    return `<button class="daychip" onclick="openDay('${d}')"><div class="dc-day">${DAYS[d].label.slice(0,3)}</div><div class="dc-status">${icon}</div><div class="dc-score">${score}</div></button>`;
+  }).join("");
+
+  // today box: first not-done day, else revision suggestion
+  const nextDay = dayOrder.find(d=>!state.quizDone[d]);
+  const box = document.getElementById("today-box");
+  if(nextDay){
+    box.innerHTML = `<div class="tb-label">Aujourd'hui</div>
+      <div class="tb-title">${dayEmoji[nextDay]} ${DAYS[nextDay].label} — ${DAYS[nextDay].theme}</div>
+      <div class="tb-sub">Fiche → quiz → problèmes, à ton rythme.</div>
+      <button class="btn btn-primary btn-block" onclick="openDay('${nextDay}')">Ouvrir ${DAYS[nextDay].label} →</button>`;
+  } else {
+    box.innerHTML = `<div class="tb-label">Semaine complète 🎓</div>
+      <div class="tb-title">Bravo, les 7 jours sont faits !</div>
+      <div class="tb-sub">Reviens réviser une notion via le formulaire, ou refais un quiz pour progresser.</div>
+      <button class="btn btn-ghost btn-block" onclick="showView('formulaire')">Ouvrir le formulaire →</button>`;
+  }
+
+  // day list
+  const list = document.getElementById("day-list");
+  list.innerHTML = dayOrder.map(d=>{
+    const st = dayStatus(d);
+    const icon = st==="todo" ? "▶️" : (st==="progress" ? "🟡" : "✅");
+    const score = state.quizDone[d] ? state.quizScores[d]+"% au quiz" : DAYS[d].questions.length+" questions au quiz";
+    return `<button class="quicklink" style="width:100%;" onclick="openDay('${d}')">
+      <div class="qi">${dayEmoji[d]}</div>
+      <div style="flex:1;"><div class="qt">${DAYS[d].label} — ${DAYS[d].theme}</div><div class="qs">${score}</div></div>
+      <div style="font-size:16px;">${icon}</div>
+    </button>`;
+  }).join("");
+}
+
+/* =========================================================================
+   RENDU : JOUR (carnet)
+   ========================================================================= */
+function openDay(key){
+  currentDay = key;
+  document.getElementById("dayTitle").textContent = DAYS[key].label + " — " + DAYS[key].theme.split(':')[0].trim();
+  document.getElementById("dayThemeText").textContent = DAYS[key].theme;
+  document.getElementById("quizCount").textContent = DAYS[key].questions.length + " questions";
+  document.getElementById("probCount").textContent = DAYS[key].problems.reduce((a,g)=>a+g.items.length,0) + " exercices";
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.tab==="fiche"));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id==="panel-fiche"));
+  renderFiche();
+  renderProblems();
+  restartQuiz();
+  showView("day");
+}
+
+function selectTab(name){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.tab===name));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id==="panel-"+name));
+}
+
+function renderFiche(){
+  const panel = document.getElementById('panel-fiche');
+  const d = DAYS[currentDay];
+  let html = d.topics.map((t,i)=>`
+    <div class="topic${i===0?' open':''} ${t.cls}">
+      <div class="topic-head ${t.cls}" onclick="toggleTopic(this)">
+        <span class="topic-title">${t.title}</span>
+        <span class="chev">▾</span>
+      </div>
+      <div class="topic-body">${t.body}</div>
+    </div>`).join('');
+  if(d.resume){
+    html += `<div class="resumebox"><b>🎯 Si tu ne dois retenir que 3 choses</b><ul>${d.resume.map(r=>`<li>${r}</li>`).join("")}</ul></div>`;
+  }
+  panel.innerHTML = html;
+}
+function toggleTopic(headEl){ headEl.parentElement.classList.toggle('open'); }
+
+function renderProblems(){
+  const panel = document.getElementById('panel-problemes');
+  panel.innerHTML = DAYS[currentDay].problems.map(g => `
+    <div class="prob-group">
+      <h3 class="${g.cls}">${g.title}</h3>
+      ${g.items.map(it => `
+        <div class="prob ${g.cls}">
+          <div class="prob-statement">${it.s}</div>
+          <button class="reveal-btn" onclick="toggleSol(this)">Voir la solution</button>
+          <div class="solution">${it.sol}</div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+function toggleSol(btn){
+  const sol = btn.nextElementSibling;
+  sol.classList.toggle('show');
+  btn.textContent = sol.classList.contains('show') ? 'Masquer la solution' : 'Voir la solution';
+}
+
+/* =========================================================================
+   QUIZ
+   ========================================================================= */
+let current = 0, score = 0, answered = false;
+
+function renderQuestion(){
+  const qs = DAYS[currentDay].questions;
+  const card = document.getElementById('questionCard');
+  const item = qs[current];
+  document.getElementById('qCounter').textContent = `Question ${current+1} / ${qs.length}`;
+  document.getElementById('qScore').textContent = `Score : ${score}`;
+  document.getElementById('progressFill').style.width = `${(current/qs.length)*100}%`;
+  answered = false;
+  document.getElementById('nextBtn').classList.remove('show');
+  let html = `<p class="q-prompt">${item.q}</p>`;
+  item.opts.forEach((opt, i)=>{ html += `<button class="option" onclick="selectOption(${i})">${opt}</button>`; });
+  html += `<div class="feedback" id="feedbackBox"></div>`;
+  card.innerHTML = html;
+}
+
+function selectOption(i){
+  if(answered) return;
+  answered = true;
+  const item = DAYS[currentDay].questions[current];
+  const opts = document.querySelectorAll('.option');
+  opts.forEach((o, idx)=>{
+    o.disabled = true;
+    if(idx === item.correct) o.classList.add('correct');
+    else if(idx === i) o.classList.add('incorrect');
+  });
+  const fb = document.getElementById('feedbackBox');
+  if(i === item.correct){
+    score++;
+    fb.className = 'feedback show ok';
+    fb.textContent = "Bonne réponse ! " + item.exp;
+  } else {
+    fb.className = 'feedback show bad';
+    fb.textContent = "Pas tout à fait. " + item.exp;
+    addMistake(item);
+  }
+  document.getElementById('qScore').textContent = `Score : ${score}`;
+  document.getElementById('nextBtn').classList.add('show');
+  document.getElementById('nextBtn').textContent = current === DAYS[currentDay].questions.length - 1 ? 'Voir le résultat' : 'Question suivante';
+}
+
+function addMistake(item){
+  const exists = state.mistakes.find(m=>m.q===item.q && m.day===currentDay);
+  if(!exists) state.mistakes.push({day:currentDay, q:item.q, correctText:item.opts[item.correct]});
+  if(state.mistakes.length>200) state.mistakes.shift();
+  saveState();
+}
+
+function nextQuestion(){
+  const qs = DAYS[currentDay].questions;
+  current++;
+  if(current >= qs.length){
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('questionCard').style.display = 'none';
+    document.querySelector('.quiz-nav').style.display = 'none';
+    document.querySelector('.quiz-meta').style.display = 'none';
+    const scoreScreen = document.getElementById('scoreScreen');
+    scoreScreen.classList.add('show');
+    document.getElementById('finalScore').textContent = `${score}/${qs.length}`;
+    const pct = Math.round(100*score/qs.length);
+    const badge = badgeForScore(pct);
+    document.getElementById('finalLabel').textContent = badge.label;
+    document.getElementById('badgeZone').innerHTML = `<div class="badge-chip">${badge.emoji} ${pct}% — ${badge.label}</div>`;
+
+    state.quizDone[currentDay] = true;
+    state.quizScores[currentDay] = Math.max(state.quizScores[currentDay]||0, pct);
+    saveState();
+    return;
+  }
+  renderQuestion();
+}
+
+function restartQuiz(){
+  current = 0; score = 0;
+  document.getElementById('scoreScreen').classList.remove('show');
+  document.getElementById('questionCard').style.display = 'block';
+  document.querySelector('.quiz-nav').style.display = 'flex';
+  document.querySelector('.quiz-meta').style.display = 'flex';
+  renderQuestion();
+}
+
+/* =========================================================================
+   TERMINALE : chapitres capitaux
+   ========================================================================= */
+const subjectMeta = {
+  maths:{label:"Mathématiques", dot:"var(--maths)", light:"var(--maths-light)"},
+  physique:{label:"Physique-Chimie", dot:"var(--physique)", light:"var(--physique-light)"}
+};
+function renderTerminaleList(){
+  const zone = document.getElementById("terminale-list");
+  let html = "";
+  ["maths","physique"].forEach(subject=>{
+    const meta = subjectMeta[subject];
+    html += `<div class="subjecthead"><span class="subjectdot" style="background:${meta.dot};"></span><h3>${meta.label}</h3></div><div class="chapgrid">`;
+    TERMINALE[subject].forEach(ch=>{
+      html += `<button class="chapcard" onclick="openChapter('${ch.id}')">
+        <div class="ci" style="background:${meta.light};">${ch.icon}</div>
+        <div style="flex:1;"><div class="ct">${ch.title}</div><div class="cs">${ch.notions.length} notions clés · ${ch.vocab.length} mots de vocabulaire</div></div>
+        <div class="carrow">→</div>
+      </button>`;
+    });
+    html += `</div>`;
+  });
+  zone.innerHTML = html;
+}
+function findChapter(id){
+  for(const subject of ["maths","physique"]){
+    const ch = TERMINALE[subject].find(c=>c.id===id);
+    if(ch) return {subject, ch};
+  }
+  return null;
+}
+function openChapter(id){
+  const {subject, ch} = findChapter(id);
+  const meta = subjectMeta[subject];
+  const formCls = subject==="maths" ? "" : "physique";
+  let html = `<div class="chapterhead">
+    <span class="chaptertag" style="background:${meta.light}; color:${meta.dot};">${meta.label}</span>
+    <h1>${ch.icon} ${ch.title}</h1>
+  </div>`;
+
+  html += `<div class="cblock"><h3>📌 Notions clés</h3><ul class="notionlist">${ch.notions.map(n=>`<li>${n}</li>`).join("")}</ul></div>`;
+
+  html += `<div class="cblock"><h3>🔤 Vocabulaire</h3><div class="vocabgrid">${ch.vocab.map(v=>`<div class="vocabitem"><b>${v.t}</b><span>${v.d}</span></div>`).join("")}</div></div>`;
+
+  if(ch.formules && ch.formules.length){
+    html += `<div class="cblock"><h3>📐 Formules</h3>${ch.formules.map(f=>`<div style="margin-bottom:10px;"><div style="font-size:12.5px; font-weight:600; margin-bottom:5px; color:var(--ink-soft);">${f.name}</div><div class="formula ${formCls}">${f.f}</div></div>`).join("")}</div>`;
+  }
+
+  if(ch.exemple){
+    html += `<div class="cblock"><h3>✏️ Méthode / Exemple</h3><div class="exemplebox"><div class="ex-q">${ch.exemple.q}</div><div class="ex-a">${ch.exemple.a}</div></div></div>`;
+  }
+
+  if(ch.piege){
+    html += `<div class="cblock"><h3>⚠️ Piège fréquent</h3><div class="piegebox"><b>Attention</b>${ch.piege}</div></div>`;
+  }
+
+  document.getElementById("chapter-content").innerHTML = html;
+  showView("chapter");
+}
+
+/* =========================================================================
+   RÉFÉRENCE : onglets Formules / Vocabulaire
+   ========================================================================= */
+function selectRefTab(name){
+  document.querySelectorAll(".reftab").forEach(t=>t.classList.toggle("active", t.dataset.reftab===name));
+  document.querySelectorAll(".refpanel").forEach(p=>p.classList.toggle("active", p.id==="refpanel-"+name));
+}
+
+let lexFilter = "all";
+const lexCatLabels = {all:"Tout", maths:"Maths", physique:"Physique-Chimie"};
+function renderLexiqueFilters(){
+  const zone = document.getElementById("lex-filters");
+  if(!zone) return;
+  zone.innerHTML = ["all","maths","physique"].map(c=>
+    `<button class="filterchip ${lexFilter===c?'active':''}" onclick="setLexFilter('${c}')">${lexCatLabels[c]}</button>`
+  ).join("");
+}
+function setLexFilter(c){ lexFilter=c; renderLexiqueFilters(); renderLexique(); }
+
+function renderLexique(){
+  renderLexiqueFilters();
+  const box = document.getElementById("lex-search");
+  if(!box) return;
+  const term = (box.value||"").toLowerCase().trim();
+  const list = document.getElementById("lex-list");
+  const filtered = LEXIQUE.filter(v=>{
+    if(lexFilter!=="all" && v.cat!==lexFilter) return false;
+    if(!term) return true;
+    return v.term.toLowerCase().includes(term) || v.def.toLowerCase().includes(term);
+  }).sort((a,b)=>a.term.localeCompare(b.term,'fr'));
+  if(!filtered.length){
+    list.innerHTML = `<div class="emptystate"><div class="es-ic">🔍</div><p>Aucun terme trouvé pour « ${term} ».</p></div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(v=>{
+    const meta = subjectMeta[v.cat];
+    return `<div class="formentry">
+      <div class="fe-top"><span class="fe-name">${v.term}</span><span class="fe-cat" style="background:${meta.light}; color:${meta.dot};">${v.cat==='maths'?'maths':'physique-chimie'}</span></div>
+      <div class="fe-note" style="margin-top:6px; font-size:12.5px; color:var(--ink-soft); font-style:normal;">${v.def}</div>
+      <div class="fe-note" style="margin-top:5px;">${v.chapter}</div>
+    </div>`;
+  }).join("");
+}
+
+/* =========================================================================
+   FORMULAIRE
+   ========================================================================= */
+let formFilter = "all";
+const catLabels = {all:"Tout", maths:"Maths", physique:"Physique", chimie:"Chimie"};
+const catColors = {maths:["var(--maths-light)","var(--maths)"], physique:["var(--physique-light)","var(--physique)"], chimie:["var(--chimie-light)","var(--chimie)"]};
+
+function renderFormulaireFilters(){
+  const zone = document.getElementById("form-filters");
+  zone.innerHTML = ["all","maths","physique","chimie"].map(c=>
+    `<button class="filterchip ${formFilter===c?'active':''}" onclick="setFormFilter('${c}')">${catLabels[c]}</button>`
+  ).join("");
+}
+function setFormFilter(c){ formFilter=c; renderFormulaireFilters(); renderFormulaire(); }
+
+function renderFormulaire(){
+  renderFormulaireFilters();
+  const term = (document.getElementById("form-search").value||"").toLowerCase().trim();
+  const list = document.getElementById("form-list");
+  const filtered = FORMULAIRE.filter(f=>{
+    if(formFilter!=="all" && f.cat!==formFilter) return false;
+    if(!term) return true;
+    return f.name.toLowerCase().includes(term) || f.formula.toLowerCase().includes(term) || f.note.toLowerCase().includes(term);
+  });
+  if(!filtered.length){
+    list.innerHTML = `<div class="emptystate"><div class="es-ic">🔍</div><p>Aucune formule trouvée pour « ${term} ».</p></div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(f=>{
+    const colors = catColors[f.cat] || ["var(--methode-light)","var(--methode)"];
+    return `<div class="formentry">
+      <div class="fe-top"><span class="fe-name">${f.name}</span><span class="fe-cat" style="background:${colors[0]}; color:${colors[1]};">${f.cat}</span></div>
+      <div class="fe-formula" style="background:${colors[0]}; color:${colors[1]};">${f.formula}</div>
+      <div class="fe-note">${f.note}</div>
+    </div>`;
+  }).join("");
+}
+
+/* =========================================================================
+   À REVOIR
+   ========================================================================= */
+function renderMistakes(){
+  const list = document.getElementById("mistakes-list");
+  if(!state.mistakes.length){
+    list.innerHTML = `<div class="emptystate"><div class="es-ic">✨</div><p>Aucune erreur enregistrée pour le moment.<br>Continue les quiz : les questions à revoir apparaîtront ici.</p></div>`;
+    return;
+  }
+  list.innerHTML = state.mistakes.slice().reverse().map(m=>`
+    <div class="mistakecard">
+      <div class="mtag">${DAYS[m.day] ? DAYS[m.day].label : m.day}</div>
+      <div class="mq">${m.q}</div>
+      <div class="ma">✓ ${m.correctText}</div>
+    </div>`).join("");
+}
+
+/* =========================================================================
+   INIT
+   ========================================================================= */
+goHome();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
+</script>
+
+</body>
+</html>
